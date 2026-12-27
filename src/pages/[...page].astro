@@ -126,23 +126,22 @@ const isFirstPage = page.currentPage === 1;
 				</a>
 
 				<a
-					href={url(geminiShellConfig.adminUrl)}
-					data-no-swup
+					href={url("/archive/")}
 					class="gemini-surface-card group flex flex-col justify-between p-6 hover:shadow-[var(--g-shadow-2)]"
 				>
 					<div>
 						<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--g-primary)] text-[var(--g-on-primary)]">
-							<Icon name="material-symbols:edit-square-outline-rounded" class="text-[20px]" />
+							<Icon name="material-symbols:inventory-2-outline-rounded" class="text-[20px]" />
 						</span>
 						<h2 class="mt-4 text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
-							网页写作后台
+							文章归档
 						</h2>
 						<p class="mt-1.5 text-[13px] leading-[19px] text-[var(--g-ink-quiet)]">
-							直接在浏览器里写 Markdown、插图并自动部署上线
+							按时间轴浏览全部 {allPosts.length} 篇文字与随笔记录
 						</p>
 					</div>
 					<span class="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--g-link)]">
-						<span>进入 /admin</span>
+						<span>查看全部</span>
 						<Icon name="material-symbols:arrow-forward-rounded" class="text-[15px]" />
 					</span>
 				</a>

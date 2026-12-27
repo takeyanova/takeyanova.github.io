@@ -144,7 +144,7 @@ const navItems = [
 		)}
 	</div>
 
-	<!-- Bottom: External Links, Location Status, Two Full-Width Action Pills -->
+	<!-- Bottom: External Links & Location Status -->
 	<div class="mt-6 flex flex-col gap-2">
 		<div class="flex flex-col gap-0.5 pb-1">
 			{profileConfig.links.map((link) => (
@@ -158,10 +158,6 @@ const navItems = [
 					<span class="truncate">{link.name}</span>
 				</a>
 			))}
-			<a href={url("/rss.xml")} target="_blank" rel="noopener" class="gemini-rail-item">
-				<Icon name="material-symbols:rss-feed-rounded" class="text-[18px] w-5 shrink-0 text-[var(--g-ink-muted)]" />
-				<span>RSS 订阅</span>
-			</a>
 		</div>
 
 		<!-- Location / Status Line -->
@@ -175,26 +171,6 @@ const navItems = [
 			<div class="mt-0.5 pl-3.5 text-[13px] leading-[17px] text-[var(--g-ink-quiet)]">
 				{geminiShellConfig.locationSubtext}
 			</div>
-		</div>
-
-		<!-- Two Full-Width Pills (Sky Blue + Black Ink, Chip Grey + Black Ink) -->
-		<div class="flex flex-col gap-2 pt-1">
-			<a
-				href={url(geminiShellConfig.adminUrl)}
-				data-no-swup
-				class="gemini-pill-primary w-full gap-2"
-			>
-				<Icon name="material-symbols:edit-square-outline-rounded" class="text-[18px]" />
-				<span>{geminiShellConfig.adminLabel}</span>
-			</a>
-			<a
-				href={`${url(geminiShellConfig.adminUrl)}#/collections/posts/new`}
-				data-no-swup
-				class="gemini-pill-chip w-full gap-2"
-			>
-				<Icon name="material-symbols:add-rounded" class="text-[18px]" />
-				<span>{geminiShellConfig.newPostLabel}</span>
-			</a>
 		</div>
 	</div>
 </aside>

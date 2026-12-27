@@ -105,16 +105,13 @@ $: if (typeof window !== "undefined") {
 	<div
 		class="flex h-16 w-full items-center rounded-[32px] bg-[var(--g-surface)] px-3 sm:px-4 shadow-[var(--g-shadow-2)] transition-shadow duration-200"
 	>
-		<!-- Left '+' Action: Quick jump to Admin New Post -->
-		<a
-			href={adminNewPostUrl}
-			data-no-swup
-			aria-label="在后台写新文章"
-			title="在后台写新文章"
-			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--g-ink-icon)] hover:bg-[var(--g-chip)] hover:text-[var(--g-ink-black)] transition-colors"
+		<!-- Left decorative search icon -->
+		<span
+			aria-hidden="true"
+			class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--g-ink-icon)]"
 		>
-			<Icon icon="material-symbols:add-rounded" class="text-[24px]" />
-		</a>
+			<Icon icon="material-symbols:search-rounded" class="text-[22px]" />
+		</span>
 
 		<!-- Center Input -->
 		<input

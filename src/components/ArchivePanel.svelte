@@ -131,7 +131,7 @@ onMount(() => {
 		{/each}
 	{:else}
 		<div class="gemini-surface-card px-8 py-12 text-center text-[15px] text-[var(--g-ink-quiet)]">
-			暂无文章，去 <a href={url("/admin/")} data-no-swup class="text-[var(--g-link)] underline decoration-dotted underline-offset-4">写作后台</a> 写第一篇吧。
+			暂无文章，敬请期待。
 		</div>
 	{/if}
 </div>
