@@ -1,0 +1,114 @@
+/* Gemini Design System + Fuwari Markdown Compatibility Tokens */
+white(a)
+  rgba(255, 255, 255, a)
+
+black(a)
+  rgba(0, 0, 0, a)
+
+:root
+  --radius-large 28px
+  --content-delay 80ms
+
+define(vars)
+  :root
+    for key, value in vars
+      {key}: value[0]
+  :root.dark
+    for key, value in vars
+      if length(value) > 1
+        {key}: value[1]
+
+define({
+  /* ===== Gemini Core Palette (Light / Dark) ===== */
+  --g-primary: #9dd2ff #7fc4ff
+  --g-primary-hover: #8bc8ff #9dd2ff
+  --g-on-primary: #000000 #071929
+  --g-link: #0b57d0 #8ab4f8
+  --g-glow: #c2e2fd rgba(91, 155, 245, 0.24)
+  --g-glow-mid: #f6f9fc rgba(36, 56, 86, 0.12)
+
+  --g-canvas: #faf9f9 #131314
+  --g-canvas-blur: rgba(250, 249, 249, 0.86) rgba(19, 19, 20, 0.86)
+  --g-surface: #ffffff #1e1f20
+  --g-chip: #f2f0f0 #282a2c
+  --g-chip-soft: rgba(242, 240, 240, 0.7) rgba(40, 42, 44, 0.72)
+  --g-chip-hover: #e8e6e6 #333538
+
+  --g-ink: #1f1f1f #e3e3e3
+  --g-ink-black: #000000 #f1f3f4
+  --g-ink-muted: #444746 #c4c7c5
+  --g-ink-icon: #727676 #9aa0a6
+  --g-ink-quiet: #737373 #8e918f
+
+  --g-shadow-1: 0 0 20px rgba(0, 0, 0, 0.04) 0 0 24px rgba(0, 0, 0, 0.28)
+  --g-shadow-2: 0 2px 8px -2px rgba(0, 0, 0, 0.16) 0 4px 16px -2px rgba(0, 0, 0, 0.45)
+
+  /* ===== Mapped Fuwari Compatibility Vars (Markdown / TOC / Code / Admonitions) ===== */
+  --primary: var(--g-link) var(--g-link)
+  --page-bg: var(--g-canvas) var(--g-canvas)
+  --card-bg: var(--g-surface) var(--g-surface)
+
+  --btn-content: var(--g-ink-black) var(--g-ink-black)
+  --btn-regular-bg: var(--g-chip) var(--g-chip)
+  --btn-regular-bg-hover: var(--g-chip-hover) var(--g-chip-hover)
+  --btn-regular-bg-active: #dedcdc #3c4043
+
+  --btn-plain-bg-hover: var(--g-chip) var(--g-chip)
+  --btn-plain-bg-active: var(--g-chip-hover) var(--g-chip-hover)
+
+  --btn-card-bg-hover: #f5f4f4 #26282b
+  --btn-card-bg-active: #eceaea #303236
+
+  --enter-btn-bg: var(--g-chip) var(--g-chip)
+  --enter-btn-bg-hover: var(--g-chip-hover) var(--g-chip-hover)
+  --enter-btn-bg-active: #dedcdc #3c4043
+
+  --deep-text: var(--g-ink) var(--g-ink)
+  --title-active: var(--g-link) var(--g-link)
+
+  --line-divider: rgba(0, 0, 0, 0.06) rgba(255, 255, 255, 0.08)
+  --line-color: rgba(0, 0, 0, 0.09) rgba(255, 255, 255, 0.12)
+  --meta-divider: rgba(0, 0, 0, 0.22) rgba(255, 255, 255, 0.25)
+
+  --inline-code-bg: var(--g-chip) var(--g-chip)
+  --inline-code-color: #0b57d0 #9dd2ff
+  --selection-bg: rgba(157, 210, 255, 0.45) rgba(127, 196, 255, 0.3)
+  --codeblock-selection: rgba(157, 210, 255, 0.3)
+  --codeblock-bg: #1e1f20 #161718
+  --codeblock-topbar-bg: #282a2c #1e1f20
+
+  --license-block-bg: var(--g-canvas) var(--g-canvas)
+
+  --link-underline: rgba(11, 87, 208, 0.35) rgba(138, 180, 248, 0.4)
+  --link-hover: rgba(11, 87, 208, 0.1) rgba(138, 180, 248, 0.14)
+  --link-active: rgba(11, 87, 208, 0.16) rgba(138, 180, 248, 0.22)
+
+  --float-panel-bg: var(--g-surface) var(--g-surface)
+
+  --scrollbar-bg-light: black(0.22)
+  --scrollbar-bg-hover-light: black(0.35)
+  --scrollbar-bg-active-light: black(0.45)
+
+  --scrollbar-bg-dark: white(0.22)
+  --scrollbar-bg-hover-dark: white(0.35)
+  --scrollbar-bg-active-dark: white(0.45)
+
+  --scrollbar-bg: var(--scrollbar-bg-light) var(--scrollbar-bg-dark)
+  --scrollbar-bg-hover: var(--scrollbar-bg-hover-light) var(--scrollbar-bg-hover-dark)
+  --scrollbar-bg-active: var(--scrollbar-bg-active-light) var(--scrollbar-bg-active-dark)
+
+  --display-light-icon: 1 0
+  --display-dark-icon: 0 1
+
+  --admonitions-color-tip: #137333 #81c995
+  --admonitions-color-note: #0b57d0 #8ab4f8
+  --admonitions-color-important: #7627bb #c58af9
+  --admonitions-color-warning: #b06000 #fdd663
+  --admonitions-color-caution: #c5221f #f28b82
+
+  --toc-badge-bg: var(--g-chip) var(--g-chip)
+  --toc-btn-hover: var(--g-chip) var(--g-chip)
+  --toc-btn-active: var(--g-chip-hover) var(--g-chip-hover)
+  --toc-width: 14rem
+  --toc-item-active: var(--g-link) var(--g-link)
+})

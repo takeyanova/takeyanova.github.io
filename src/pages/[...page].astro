@@ -1,0 +1,167 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Icon } from "astro-icon/components";
+import Pagination from "../components/control/Pagination.astro";
+import HeroSearchPill from "../components/gemini/HeroSearchPill.svelte";
+import type { QuickSearchItem } from "../types/config";
+import PostPage from "../components/PostPage.astro";
+import { geminiShellConfig } from "../config";
+import { PAGE_SIZE } from "../constants/constants";
+import { profileDetails } from "../data/profile";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+import { getPostUrlBySlug, url } from "../utils/url-utils";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const allBlogPosts = await getSortedPosts();
+	return paginate(allBlogPosts, { pageSize: PAGE_SIZE });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const allPosts = await getSortedPosts();
+
+// Build lightweight instant search index for both posts and profile highlights
+const searchItems: QuickSearchItem[] = [
+	...allPosts.map((post) => ({
+		title: post.data.title,
+		url: getPostUrlBySlug(post.slug),
+		description: post.data.description || "",
+		tags: post.data.tags || [],
+		category: post.data.category || undefined,
+		kind: "文章" as const,
+	})),
+	...profileDetails.musicGroups.map((g) => ({
+		title: g.category,
+		url: url("/profile/#music"),
+		description: g.artists.slice(0, 8).join("、"),
+		tags: g.artists,
+		kind: "档案" as const,
+	})),
+	...profileDetails.anime.map((a) => ({
+		title: `动漫：${a.title}`,
+		url: url("/profile/#anime"),
+		description: a.comment || `${a.year ?? ""} ${a.tag ?? ""}`.trim(),
+		tags: [a.tag ?? "", a.status ?? ""].filter(Boolean),
+		kind: "档案" as const,
+	})),
+	...profileDetails.novels.map((n) => ({
+		title: `小说：${n.title}`,
+		url: url("/profile/#novels"),
+		description: n.comment || `${n.creator ?? ""} ${n.tag ?? ""}`.trim(),
+		tags: [n.tag ?? "", n.creator ?? ""].filter(Boolean),
+		kind: "档案" as const,
+	})),
+	...profileDetails.games.map((g) => ({
+		title: `游戏：${g.title}`,
+		url: url("/profile/#games"),
+		description: g.comment || `${g.creator ?? ""} ${g.tag ?? ""}`.trim(),
+		tags: [g.tag ?? "", g.status ?? ""].filter(Boolean),
+		kind: "档案" as const,
+	})),
+];
+
+const isFirstPage = page.currentPage === 1;
+---
+
+<MainGridLayout showGlow={isFirstPage}>
+	{isFirstPage && (
+		<section class="pt-8 sm:pt-14 pb-8">
+			<!-- Calm light-weight 36px Gemini greeting -->
+			<h1 class="mx-auto max-w-[660px] text-center text-[30px] sm:text-[36px] leading-[40px] sm:leading-[44px] font-[320] text-[var(--g-ink)]">
+				{geminiShellConfig.greeting}
+			</h1>
+
+			<!-- Centred 64px White Prompt Pill with soft Level 2 shadow -->
+			<div class="mt-8 sm:mt-10">
+				<HeroSearchPill
+					client:load
+					placeholder={geminiShellConfig.searchPlaceholder}
+					adminNewPostUrl={`${url(geminiShellConfig.adminUrl)}#/collections/posts/new`}
+					items={searchItems}
+				/>
+			</div>
+
+			<!-- Three Tonal Feature Cards (Zero borders, large 28px corners, soft Level 1 shadow) -->
+			<div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				<a
+					href={url("/profile/")}
+					class="gemini-surface-card group flex flex-col justify-between p-6 hover:shadow-[var(--g-shadow-2)]"
+				>
+					<div>
+						<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--g-chip)] text-[var(--g-ink-black)]">
+							<Icon name="material-symbols:person-outline-rounded" class="text-[20px]" />
+						</span>
+						<h2 class="mt-4 text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
+							个人档案
+						</h2>
+						<p class="mt-1.5 text-[13px] leading-[19px] text-[var(--g-ink-quiet)]">
+							{profileDetails.anime.length} 部动漫 · {profileDetails.novels.length} 本小说 · {profileDetails.games.length} 款游戏
+						</p>
+					</div>
+					<span class="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--g-link)]">
+						<span>浏览清单</span>
+						<Icon name="material-symbols:arrow-forward-rounded" class="text-[15px]" />
+					</span>
+				</a>
+
+				<a
+					href={url("/profile/#music")}
+					class="gemini-surface-card group flex flex-col justify-between p-6 hover:shadow-[var(--g-shadow-2)]"
+				>
+					<div>
+						<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--g-chip)] text-[var(--g-ink-black)]">
+							<Icon name="fa6-solid:music" class="text-[16px]" />
+						</span>
+						<h2 class="mt-4 text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
+							音乐角落
+						</h2>
+						<p class="mt-1.5 text-[13px] leading-[19px] text-[var(--g-ink-quiet)]">
+							本命初星学园，日系电音、虚拟歌手与乐队整理
+						</p>
+					</div>
+					<span class="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--g-link)]">
+						<span>查看歌单</span>
+						<Icon name="material-symbols:arrow-forward-rounded" class="text-[15px]" />
+					</span>
+				</a>
+
+				<a
+					href={url(geminiShellConfig.adminUrl)}
+					data-no-swup
+					class="gemini-surface-card group flex flex-col justify-between p-6 hover:shadow-[var(--g-shadow-2)]"
+				>
+					<div>
+						<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--g-primary)] text-[var(--g-on-primary)]">
+							<Icon name="material-symbols:edit-square-outline-rounded" class="text-[20px]" />
+						</span>
+						<h2 class="mt-4 text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
+							网页写作后台
+						</h2>
+						<p class="mt-1.5 text-[13px] leading-[19px] text-[var(--g-ink-quiet)]">
+							直接在浏览器里写 Markdown、插图并自动部署上线
+						</p>
+					</div>
+					<span class="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--g-link)]">
+						<span>进入 /admin</span>
+						<Icon name="material-symbols:arrow-forward-rounded" class="text-[15px]" />
+					</span>
+				</a>
+			</div>
+		</section>
+	)}
+
+	<!-- Articles Section -->
+	<section class={isFirstPage ? "mt-6" : "mt-4"}>
+		<div class="mb-4 flex items-center justify-between px-1">
+			<h2 class="text-[22px] leading-[30px] font-[350] text-[var(--g-ink)]">
+				{isFirstPage ? "最新文章" : `文章列表 · 第 ${page.currentPage} 页`}
+			</h2>
+			<a href={url("/archive/")} class="gemini-text-link h-8 px-3 text-[13px]">
+				全部归档 →
+			</a>
+		</div>
+
+		<PostPage page={page} />
+		<Pagination class="mx-auto mt-6" page={page} />
+	</section>
+</MainGridLayout>

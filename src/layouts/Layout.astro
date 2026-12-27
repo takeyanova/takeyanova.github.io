@@ -1,0 +1,252 @@
+---
+import "@fontsource-variable/plus-jakarta-sans";
+import "../styles/variables.styl";
+import "../styles/markdown-extend.styl";
+import "../styles/global.css";
+
+import ConfigCarrier from "@components/ConfigCarrier.astro";
+import { profileConfig, siteConfig } from "@/config";
+import {
+	AUTO_MODE,
+	DARK_MODE,
+	DEFAULT_THEME,
+	LIGHT_MODE,
+} from "../constants/constants";
+import { defaultFavicons } from "../constants/icon";
+import type { Favicon } from "../types/config";
+import { url } from "../utils/url-utils";
+import "katex/dist/katex.css";
+
+interface Props {
+	title?: string;
+	banner?: string;
+	description?: string;
+	lang?: string;
+	setOGTypeArticle?: boolean;
+}
+
+let { title, description, lang, setOGTypeArticle } = Astro.props;
+
+const configHue = siteConfig.themeColor.hue;
+const pageTitle = title
+	? `${title} - ${siteConfig.title}`
+	: `${siteConfig.title} - ${siteConfig.subtitle}`;
+
+const favicons: Favicon[] =
+	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
+
+if (!lang) {
+	lang = `${siteConfig.lang}`;
+}
+const siteLang = lang.replace("_", "-");
+---
+
+<!DOCTYPE html>
+<html lang={siteLang} class="bg-[var(--g-canvas)] text-[var(--g-ink)] transition-colors duration-200">
+	<head>
+		<title>{pageTitle}</title>
+
+		<meta charset="UTF-8" />
+		<meta name="description" content={description || pageTitle} />
+		<meta name="author" content={profileConfig.name} />
+
+		<meta property="og:site_name" content={siteConfig.title} />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description || pageTitle} />
+		<meta property="og:type" content={setOGTypeArticle ? "article" : "website"} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:title" content={pageTitle} />
+		<meta property="twitter:description" content={description || pageTitle} />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="generator" content={Astro.generator} />
+		{favicons.map((favicon) => (
+			<link
+				rel="icon"
+				href={favicon.src.startsWith("/") ? url(favicon.src) : favicon.src}
+				sizes={favicon.sizes}
+				media={favicon.theme && `(prefers-color-scheme: ${favicon.theme})`}
+			/>
+		))}
+
+		<!-- Prevent FOUC for theme & collapsed rail preference -->
+		<script is:inline define:vars={{ DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, configHue }}>
+			const theme = localStorage.getItem("theme") || DEFAULT_THEME;
+			if (theme === DARK_MODE || (theme === AUTO_MODE && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+				document.documentElement.classList.add("dark");
+			} else {
+				document.documentElement.classList.remove("dark");
+			}
+			document.documentElement.style.setProperty("--hue", String(configHue));
+
+			if (localStorage.getItem("gemini-rail-collapsed") === "1" && window.innerWidth >= 1024) {
+				document.documentElement.classList.add("rail-collapsed");
+			}
+		</script>
+
+		<slot name="head"></slot>
+		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={new URL(url("/rss.xml"), Astro.site ?? "https://takeyanova.github.io").href} />
+	</head>
+	<body class="min-h-screen bg-[var(--g-canvas)] text-[var(--g-ink)] antialiased selection:bg-[var(--selection-bg)]">
+		<ConfigCarrier />
+		<slot />
+	</body>
+</html>
+
+{import.meta.env.PROD && (
+	<script is:inline define:vars={{ scriptUrl: url("/pagefind/pagefind.js") }}>
+		async function loadPagefind() {
+			try {
+				const response = await fetch(scriptUrl, { method: "HEAD" });
+				if (!response.ok) return;
+				const pagefind = await import(scriptUrl);
+				await pagefind.options({ excerptLength: 24 });
+				window.pagefind = pagefind;
+				document.dispatchEvent(new CustomEvent("pagefindready"));
+			} catch {
+				// Fallback handled gracefully by HeroSearchPill
+			}
+		}
+		if (document.readyState === "loading") {
+			document.addEventListener("DOMContentLoaded", loadPagefind);
+		} else {
+			loadPagefind();
+		}
+	</script>
+)}
+
+<script>
+import { getStoredTheme, setTheme } from "../utils/setting-utils";
+
+function syncActiveRailNav() {
+	const current = window.location.pathname.replace(/\/+$/, "") || "/";
+	const links = document.querySelectorAll<HTMLAnchorElement>("[data-rail-nav]");
+	links.forEach((link) => {
+		const rawHref = (link.dataset.navHref || "/").replace(/\/+$/, "") || "/";
+		const isHome = link.dataset.isHome === "true";
+		let active = false;
+		if (isHome) {
+			const basePrefix = rawHref === "/" ? "" : rawHref;
+			active =
+				current === rawHref ||
+				new RegExp(`^${basePrefix}/\\d+$`).test(current);
+		} else {
+			active = current === rawHref || current.startsWith(`${rawHref}/`);
+		}
+		link.classList.toggle("is-active", active);
+	});
+}
+
+function setupRailControls() {
+	const rail = document.getElementById("gemini-rail");
+	const backdrop = document.getElementById("rail-backdrop");
+	const collapseBtn = document.getElementById("rail-collapse-btn");
+	const expandBtn = document.getElementById("rail-expand-btn");
+	const mobileOpenBtn = document.getElementById("mobile-rail-open-btn");
+
+	const closeMobileDrawer = () => {
+		if (!rail || !backdrop) return;
+		rail.classList.add("-translate-x-full");
+		backdrop.classList.add("opacity-0", "pointer-events-none");
+	};
+
+	const openMobileDrawer = () => {
+		if (!rail || !backdrop) return;
+		rail.classList.remove("-translate-x-full");
+		backdrop.classList.remove("opacity-0", "pointer-events-none");
+	};
+
+	collapseBtn?.addEventListener("click", () => {
+		if (window.innerWidth >= 1024) {
+			document.documentElement.classList.add("rail-collapsed");
+			localStorage.setItem("gemini-rail-collapsed", "1");
+		} else {
+			closeMobileDrawer();
+		}
+	});
+
+	expandBtn?.addEventListener("click", () => {
+		document.documentElement.classList.remove("rail-collapsed");
+		localStorage.setItem("gemini-rail-collapsed", "0");
+	});
+
+	mobileOpenBtn?.addEventListener("click", openMobileDrawer);
+	backdrop?.addEventListener("click", closeMobileDrawer);
+
+	// Close mobile drawer when clicking any link inside rail
+	rail?.querySelectorAll("a").forEach((a) => {
+		a.addEventListener("click", () => {
+			if (window.innerWidth < 1024) closeMobileDrawer();
+		});
+	});
+}
+
+function initShell() {
+	setTheme(getStoredTheme());
+	setupRailControls();
+	syncActiveRailNav();
+}
+
+initShell();
+
+const attachSwupHooks = () => {
+	window.swup.hooks.on("page:view", () => {
+		syncActiveRailNav();
+	});
+};
+
+if (window?.swup?.hooks) {
+	attachSwupHooks();
+} else {
+	document.addEventListener("swup:enable", attachSwupHooks);
+}
+</script>
+
+<script>
+import PhotoSwipeLightbox from "photoswipe/lightbox";
+import "photoswipe/style.css";
+
+let lightbox: PhotoSwipeLightbox;
+let pswp = import("photoswipe");
+
+function createPhotoSwipe() {
+	lightbox = new PhotoSwipeLightbox({
+		gallery: ".custom-md img, #post-cover img",
+		pswpModule: () => pswp,
+		padding: { top: 20, bottom: 20, left: 20, right: 20 },
+		wheelToZoom: true,
+		arrowPrev: false,
+		arrowNext: false,
+		imageClickAction: "close",
+		tapAction: "close",
+		doubleTapAction: "zoom",
+	});
+
+	lightbox.addFilter("domItemData", (itemData, element) => {
+		if (element instanceof HTMLImageElement) {
+			itemData.src = element.src;
+			itemData.w = Number(element.naturalWidth || window.innerWidth);
+			itemData.h = Number(element.naturalHeight || window.innerHeight);
+			itemData.msrc = element.src;
+		}
+		return itemData;
+	});
+
+	lightbox.init();
+}
+
+const setupLightbox = () => {
+	if (!lightbox) createPhotoSwipe();
+	window.swup.hooks.on("page:view", () => createPhotoSwipe());
+	window.swup.hooks.on("content:replace", () => lightbox?.destroy?.(), { before: true });
+};
+
+if (window.swup) {
+	setupLightbox();
+} else {
+	document.addEventListener("swup:enable", setupLightbox);
+}
+</script>

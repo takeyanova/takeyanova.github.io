@@ -1,0 +1,61 @@
+---
+import { Icon } from "astro-icon/components";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
+import { formatDateToYYYYMMDD } from "../utils/date-utils";
+import { getCategoryUrl, getTagUrl } from "../utils/url-utils";
+
+interface Props {
+	class?: string;
+	published: Date;
+	updated?: Date;
+	tags: string[];
+	category: string | null;
+	hideTagsForMobile?: boolean;
+	hideUpdateDate?: boolean;
+}
+const {
+	published,
+	updated,
+	tags,
+	category,
+	hideTagsForMobile = false,
+	hideUpdateDate = false,
+	class: className,
+} = Astro.props;
+---
+
+<div class:list={["flex flex-wrap items-center gap-2 text-[13px] leading-[17px] text-[var(--g-ink-quiet)]", className]}>
+	<span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--g-canvas)] px-3 py-1">
+		<Icon name="material-symbols:calendar-today-outline-rounded" class="text-[15px]" />
+		<time class="font-mono">{formatDateToYYYYMMDD(published)}</time>
+	</span>
+
+	{!hideUpdateDate && updated && updated.getTime() !== published.getTime() && (
+		<span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--g-canvas)] px-3 py-1">
+			<Icon name="material-symbols:edit-calendar-outline-rounded" class="text-[15px]" />
+			<time class="font-mono">{formatDateToYYYYMMDD(updated)}</time>
+		</span>
+	)}
+
+	<a
+		href={getCategoryUrl(category)}
+		class="inline-flex items-center gap-1.5 rounded-full bg-[var(--g-chip)] px-3 py-1 font-medium text-[var(--g-ink-black)] hover:bg-[var(--g-chip-hover)] transition-colors"
+	>
+		<Icon name="material-symbols:folder-outline-rounded" class="text-[15px]" />
+		<span>{category || i18n(I18nKey.uncategorized)}</span>
+	</a>
+
+	{tags && tags.length > 0 && (
+		<div class:list={["flex-wrap items-center gap-1.5", hideTagsForMobile ? "hidden md:flex" : "flex"]}>
+			{tags.map((tag) => (
+				<a
+					href={getTagUrl(tag)}
+					class="rounded-full bg-[var(--g-canvas)] px-2.5 py-1 text-[var(--g-link)] hover:bg-[var(--g-chip)] transition-colors"
+				>
+					#{tag.trim()}
+				</a>
+			))}
+		</div>
+	)}
+</div>

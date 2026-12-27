@@ -1,0 +1,35 @@
+---
+import { getEntry, render } from "astro:content";
+import Markdown from "@components/misc/Markdown.astro";
+import { Icon } from "astro-icon/components";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const aboutPost = await getEntry("spec", "about");
+
+if (!aboutPost) {
+	throw new Error("About page content not found");
+}
+
+const { Content } = await render(aboutPost);
+---
+
+<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
+	<div class="pt-6 pb-8">
+		<header class="mb-6 text-center">
+			<div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--g-surface)] shadow-[var(--g-shadow-1)] text-[var(--g-ink)]">
+				<Icon name="material-symbols:info-outline-rounded" class="text-[22px]" />
+			</div>
+			<h1 class="text-[28px] leading-[36px] font-[350] text-[var(--g-ink)]">
+				关于本站
+			</h1>
+		</header>
+
+		<article class="gemini-surface-card rounded-[32px] px-7 sm:px-10 py-8">
+			<Markdown class="markdown-content">
+				<Content />
+			</Markdown>
+		</article>
+	</div>
+</MainGridLayout>

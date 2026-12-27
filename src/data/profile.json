@@ -1,0 +1,852 @@
+{
+  "headline": "你好，这里是我的个人空间",
+  "intro": "这里是我的数字花园与个人档案。平时喜欢音乐、动画、网文小说与各类游戏，也喜欢把日常思考与值得留存的文字整理在这里。欢迎透过这些作品认识我。",
+  "basics": [
+    {
+      "label": "关键词",
+      "value": "日系音乐 / 动画 / 网文 / 游戏 / 建站"
+    },
+    {
+      "label": "核心偏好",
+      "value": "重旋律与世界观，也偏爱节奏明快的爽感叙事"
+    },
+    {
+      "label": "本命企划",
+      "value": "初星学园（学园偶像大师 / 学マス）"
+    },
+    {
+      "label": "记录方式",
+      "value": "随缘更新，长期沉淀"
+    }
+  ],
+  "personality": [
+    "对喜欢的事物投入度很高，遇到对胃口的企划、乐队或游戏会认真研究并长期关注。",
+    "审美上兼顾感性与效率：既容易被好故事、好音乐打动，也偏爱简洁、安全、加载快的工具和网页。",
+    "比起在信息流里随刷随忘，更喜欢把真正有价值的内容沉淀成自己的文字与作品档案。"
+  ],
+  "hobbies": [
+    {
+      "name": "听日系音乐",
+      "desc": "Vocaloid、虚拟歌手、乐队、偶像企划与日系电音广泛涉猎"
+    },
+    {
+      "name": "看动画与电影",
+      "desc": "偏好乐队、推理、吸血鬼/奇幻与情绪细腻的故事"
+    },
+    {
+      "name": "读小说",
+      "desc": "偏爱脑洞大、设定扎实的奇幻、科幻、修仙与无限流"
+    },
+    {
+      "name": "玩游戏",
+      "desc": "音游养成、文字冒险、CRPG、暗黑刷宝与策略竞技都有涉猎"
+    },
+    {
+      "name": "整理与折腾",
+      "desc": "把好想法和好内容整理进文章，持续打磨这个个人主页"
+    }
+  ],
+  "musicGroups": [
+    {
+      "category": "本命企划 · 偶像 · 声优",
+      "description": "尤其偏爱《学园偶像大师（初星学园）》与各类音乐偶像企划。",
+      "artists": [
+        "初星学园（最爱）",
+        "765PRO ALLSTARS",
+        "莲之空女学院学园偶像俱乐部",
+        "Liella!",
+        "Aqours",
+        "BanG Dream!",
+        "世界计划（Project SEKAI）",
+        "赛马娘相关",
+        "蔚蓝档案（Blue Archive）相关",
+        "下地紫野 & 羊宫妃那",
+        "水濑祈（Inori Minase）",
+        "Liyuu"
+      ]
+    },
+    {
+      "category": "特别偏爱的甜系 / 地雷系偶像",
+      "description": "在我心目中属于“神中神”级别的两支组合，以及同类型常听团体。",
+      "artists": [
+        "超ときめき♡宣伝部（强烈推荐）",
+        "きゅるりんってしてみて（强烈推荐）",
+        "FRUITS ZIPPER",
+        "高嶺のなでしこ（高岭的抚子）",
+        "心世纪",
+        "神宿",
+        "I'm a Cutie Finder"
+      ]
+    },
+    {
+      "category": "Vocaloid · Synthesizer V · P主",
+      "description": "合成歌姬与创作者生态是日常歌单里的常客。",
+      "artists": [
+        "可不",
+        "重音テト",
+        "初音未来",
+        "夏色花梨",
+        "雄之助",
+        "原口沙辅",
+        "OSTER project",
+        "akki",
+        "宫守文学",
+        "七星管弦乐团（nanahoshi）",
+        "东京真中",
+        "Tensions",
+        "Tsukuyu / ツユ",
+        "Mitsukiyo"
+      ]
+    },
+    {
+      "category": "日系乐队 · 独立 / 流行歌手",
+      "description": "从热血摇滚乐队到细腻抒情，覆盖面比较广。",
+      "artists": [
+        "YOASOBI",
+        "几田莉拉（ikura）",
+        "Yorushika（ヨルシカ）",
+        "ずっと真夜中でいいのに。（ZUTOMAYO）",
+        "Official髭男dism",
+        "绿黄色社会",
+        "藤井风",
+        "Ado",
+        "yama",
+        "ano",
+        "imase",
+        "Aooo",
+        "yutori",
+        "shallm",
+        "TOGENASHI TOGEARI（GBC 乐队）",
+        "三月的 Phantasia",
+        "MAISONdes",
+        "佐藤千亜妃",
+        "DUSTCELL",
+        "紫 今",
+        "枣いつき",
+        "こはならむ",
+        "DAZBEE",
+        "七音阿卡莉（ナナヲアカリ）",
+        "夜未阿卡莉",
+        "9Lana",
+        "八木海莉",
+        "asmi",
+        "halca",
+        "Machico",
+        "花谱",
+        "理芽",
+        "异世界情绪",
+        "明透",
+        "空爽",
+        "锁那",
+        "蓝月なくる",
+        "P丸様。",
+        "时雨羽衣（Shigure Ui）",
+        "名取さな（名取纱那）",
+        "Bao The Whale",
+        "sakula 小舞",
+        "Kotoha",
+        "kotono",
+        "such",
+        "Andora",
+        "HACHI"
+      ]
+    },
+    {
+      "category": "日系电音 · 同人音乐 · 电子风格",
+      "description": "总体上日系电音都很喜欢，适合工作、阅读或打游戏时循环播放。",
+      "artists": [
+        "lapix",
+        "PSYQUI",
+        "DJ Genki",
+        "MYUKKE.",
+        "Mameyudoufu",
+        "Nanahira（ななひら）",
+        "Endorfin.",
+        "La prière",
+        "森罗万象",
+        "Empty old City",
+        "empty disc.",
+        "塞壬唱片（MSR）",
+        "ANMC（和猫耳再次旅行）",
+        "7co",
+        "Perfume",
+        "Daoko",
+        "Awairo",
+        "ariiol",
+        "Sugar Rush",
+        "NOMELON NOLEMON",
+        "suri-zubu-ke",
+        "麻婆豆腐"
+      ]
+    }
+  ],
+  "anime": [
+    {
+      "title": "魔法少女的魔女审判",
+      "year": "2025",
+      "tag": "悬疑 / 魔法少女",
+      "score": "10",
+      "status": "最爱",
+      "comment": "整体观感非常惊艳，情感与题材表达都很戳我。"
+    },
+    {
+      "title": "BanG Dream! Ave Mujica",
+      "year": "2025",
+      "tag": "乐队 / 剧情",
+      "score": "10",
+      "status": "强烈推荐",
+      "comment": "非常有意思、戏剧张力拉满的乐队动画。"
+    },
+    {
+      "title": "亏成首富从游戏开始",
+      "year": "2025",
+      "tag": "国创 / 喜剧 / 游戏",
+      "score": "10",
+      "status": "强烈推荐",
+      "comment": "网文改的国创剧情非常有代入感，一口气看完了十六集。"
+    },
+    {
+      "title": "大小姐才不会玩格斗游戏",
+      "year": "2025",
+      "tag": "校园 / 格斗 / 喜剧",
+      "score": "9",
+      "status": "推荐",
+      "comment": "反差感十足，节奏轻快又上头。"
+    },
+    {
+      "title": "Girls Band Cry（GBC）",
+      "year": "2025",
+      "tag": "乐队 / 青春",
+      "score": "8",
+      "status": "推荐",
+      "comment": "情绪表达浓烈、带有一点肥皂剧味道的乐队动画，音乐很加分。"
+    },
+    {
+      "title": "花束般的恋爱",
+      "year": "2025",
+      "tag": "恋爱 / 剧情",
+      "score": "8",
+      "status": "推荐",
+      "comment": "细腻又真实的感情刻画，看到最后非常感动。"
+    },
+    {
+      "title": "肥宅勇者",
+      "year": "2025",
+      "tag": "异世界 / 奇幻",
+      "score": "8",
+      "status": "已看",
+      "comment": "设定与切入点挺有新意。"
+    },
+    {
+      "title": "十角馆杀人事件（解说版）",
+      "year": "2025",
+      "tag": "推理 / 悬疑",
+      "score": "8",
+      "status": "已看",
+      "comment": "经典的推理诡计结构。"
+    },
+    {
+      "title": "萤火之森",
+      "year": "2025",
+      "tag": "治愈 / 奇幻",
+      "score": "8",
+      "status": "已看",
+      "comment": "干净温柔又带点淡淡忧伤的短篇。"
+    },
+    {
+      "title": "东岛丹三郎想成为假面骑士",
+      "year": "2025",
+      "tag": "特摄 / 热血",
+      "score": "8",
+      "status": "已看",
+      "comment": "热血又执着的中年骑士梦，观感有趣。"
+    },
+    {
+      "title": "沉默魔女的秘密",
+      "year": "2025",
+      "tag": "奇幻 / 魔法",
+      "score": "8",
+      "status": "已看",
+      "comment": "角色塑造讨喜，世界观轻松好追。"
+    },
+    {
+      "title": "这个公司有我喜欢的人",
+      "year": "2025",
+      "tag": "职场 / 恋爱",
+      "score": "7",
+      "status": "已看",
+      "comment": "轻松甜蜜的职场恋爱日常番，观看体验很温馨。"
+    },
+    {
+      "title": "夏日重现",
+      "year": "2024",
+      "tag": "悬疑 / 轮回",
+      "score": "9",
+      "status": "强烈推荐",
+      "comment": "智斗紧凑、伏笔回收漂亮，非常过瘾的悬疑佳作。"
+    },
+    {
+      "title": "深夜重拳",
+      "year": "2024",
+      "tag": "吸血鬼 / 现代",
+      "score": "9",
+      "status": "推荐",
+      "comment": "节奏轻快、画风鲜明，非常对胃口的现代吸血鬼题材。"
+    },
+    {
+      "title": "鸭乃桥论的禁忌推理",
+      "year": "2024",
+      "tag": "推理 / 青春",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "香格里拉·边境",
+      "year": "2024",
+      "tag": "热血 / 网游",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "我心里危险的东西",
+      "year": "2024",
+      "tag": "恋爱 / 校园",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "哥布林杀手",
+      "year": "2024",
+      "tag": "异世界 / 冒险",
+      "score": "5",
+      "status": "已看"
+    },
+    {
+      "title": "无限滑板",
+      "year": "2024",
+      "tag": "运动 / 青春",
+      "status": "已看"
+    },
+    {
+      "title": "我们的重置人生",
+      "year": "2024",
+      "tag": "青春 / 穿越",
+      "status": "已看"
+    },
+    {
+      "title": "蓝色监狱",
+      "year": "2024",
+      "tag": "运动 / 竞技",
+      "status": "已看"
+    },
+    {
+      "title": "狂赌之渊",
+      "year": "2023",
+      "tag": "智斗 / 刺激",
+      "score": "8",
+      "status": "推荐"
+    },
+    {
+      "title": "彻夜之歌",
+      "year": "2023",
+      "tag": "青春 / 恋爱 / 吸血鬼",
+      "score": "8",
+      "status": "推荐"
+    },
+    {
+      "title": "孤独摇滚！",
+      "year": "2023",
+      "tag": "乐队 / 日常",
+      "status": "已看"
+    },
+    {
+      "title": "狗与剪刀的正确用法",
+      "year": "2023",
+      "tag": "喜剧 / 奇幻",
+      "status": "已看"
+    },
+    {
+      "title": "珈百璃的堕落",
+      "year": "2023",
+      "tag": "喜剧 / 日常",
+      "status": "已看"
+    },
+    {
+      "title": "六花的勇者",
+      "year": "2023",
+      "tag": "奇幻 / 悬疑",
+      "status": "已看"
+    }
+  ],
+  "novels": [
+    {
+      "title": "剑烛大荒",
+      "year": "2026",
+      "tag": "仙侠 / 奇幻",
+      "score": "9",
+      "status": "推荐",
+      "comment": "很有《一世之尊》的味道，读起来仿佛梦回高三追更的时光。"
+    },
+    {
+      "title": "末世边缘",
+      "year": "2026",
+      "tag": "末世 / 轮回",
+      "score": "8",
+      "status": "已看",
+      "comment": "带有类似《Re:0》的循环感与怀旧服末世氛围。"
+    },
+    {
+      "title": "千秋契",
+      "year": "2026",
+      "tag": "恋爱 / 修仙",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "拜见教主大人",
+      "year": "2026",
+      "tag": "武侠游戏 / 反派主角",
+      "score": "8",
+      "status": "已看",
+      "comment": "穿越到武侠游戏成为反派的有趣切入点。"
+    },
+    {
+      "title": "诡异修仙（巫师）世界",
+      "year": "2026",
+      "tag": "诡异 / 巫师流",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "你做的副本是给人玩的吗",
+      "year": "2026",
+      "tag": "副本 / 创意",
+      "status": "已看"
+    },
+    {
+      "title": "升格耀变体",
+      "year": "2026",
+      "tag": "科幻",
+      "status": "已看"
+    },
+    {
+      "title": "灵境行者",
+      "year": "2026",
+      "tag": "都市 / 无限流",
+      "status": "已看"
+    },
+    {
+      "title": "原来我是仙道天骄",
+      "year": "2026",
+      "tag": "修仙",
+      "status": "已看"
+    },
+    {
+      "title": "全球死考",
+      "year": "2026",
+      "tag": "无限流",
+      "status": "已看"
+    },
+    {
+      "title": "没钱修什么仙？",
+      "year": "2025",
+      "tag": "修仙 / 创意",
+      "score": "10+",
+      "status": "最爱",
+      "comment": "个人心中的超满分佳作，设定幽默又极具讽刺感。"
+    },
+    {
+      "title": "苟在初生魔门当人材",
+      "year": "2025",
+      "tag": "修仙 / 黑暗幽默",
+      "score": "10+",
+      "status": "最爱",
+      "comment": "个人心中的超满分佳作，节奏与反套路都非常出色。"
+    },
+    {
+      "title": "诡舍",
+      "year": "2025",
+      "tag": "悬疑 / 无限流",
+      "score": "10+",
+      "status": "最爱",
+      "comment": "个人心中的超满分佳作，氛围营造和副本设计都很上头。"
+    },
+    {
+      "title": "天才俱乐部",
+      "year": "2025",
+      "tag": "科幻 / 脑洞",
+      "score": "10",
+      "status": "强烈推荐",
+      "comment": "如同天才游乐场一般酣畅淋漓的脑洞故事。"
+    },
+    {
+      "title": "欺神演出",
+      "year": "2025",
+      "creator": "番茄",
+      "tag": "未来 / 游戏",
+      "score": "9",
+      "status": "推荐"
+    },
+    {
+      "title": "我将于第7日永生",
+      "year": "2025",
+      "tag": "都市科幻",
+      "score": "8",
+      "status": "已看",
+      "comment": "风格与气质上有些接近《天才俱乐部》。"
+    },
+    {
+      "title": "从魔法少女独断万古",
+      "year": "2025",
+      "tag": "魔法少女 / 反差",
+      "score": "8",
+      "status": "已看",
+      "comment": "魔法少女世界观搭配类似《想成为影之实力者》的迪化爽感。"
+    },
+    {
+      "title": "神的模仿犯",
+      "year": "2025",
+      "tag": "悬疑 / 智斗",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "诸神愚戏",
+      "year": "2025",
+      "tag": "诡异 / 游戏",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "红楼：我和林黛玉互穿了",
+      "year": "2025",
+      "tag": "同人 / 轻松",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "巫师：从合成宝石开始",
+      "year": "2025",
+      "tag": "巫师流",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "开局上交修仙界，国家让我先成仙",
+      "year": "2025",
+      "tag": "都市 / 修仙",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "腐朽世界",
+      "year": "2025",
+      "creator": "滚开",
+      "tag": "末世 / 奇幻",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "神明调查报告",
+      "year": "2025",
+      "tag": "悬疑 / 克苏鲁",
+      "score": "8",
+      "status": "已看",
+      "comment": "前期非常精彩，可惜结尾略显仓促。"
+    },
+    {
+      "title": "惊天大太监，转生文学少女",
+      "year": "2025",
+      "tag": "奇幻 / 轻小说",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "四十九条末世规则",
+      "year": "2025",
+      "tag": "末世 / 规则",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "我的神明养成游戏",
+      "year": "2025",
+      "tag": "养成 / 游戏",
+      "status": "已看"
+    },
+    {
+      "title": "异度荒尘",
+      "year": "2024",
+      "creator": "乱",
+      "tag": "群穿游戏 / 天赋流",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "升格前夜",
+      "year": "2024",
+      "creator": "Andlao",
+      "tag": "赛博朋克 / 现代",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "星空职业者",
+      "year": "2024",
+      "creator": "文抄公",
+      "tag": "未来修仙",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "万法诡道，我为灵尊",
+      "year": "2024",
+      "creator": "真愚老人",
+      "tag": "克苏鲁 / 序列 / 诡异",
+      "score": "8",
+      "status": "已看"
+    },
+    {
+      "title": "星武纪元",
+      "year": "2024",
+      "creator": "猪三不",
+      "tag": "玄幻爽文",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "怪物来了",
+      "year": "2024",
+      "creator": "一刀斩斩斩",
+      "tag": "游戏管理员",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "巫师秘旅",
+      "year": "2024",
+      "creator": "十园",
+      "tag": "巫师流",
+      "score": "7",
+      "status": "已看"
+    },
+    {
+      "title": "绝境黑夜",
+      "year": "2024",
+      "creator": "滚开",
+      "tag": "现代 / 安全屋",
+      "score": "6",
+      "status": "已看"
+    }
+  ],
+  "games": [
+    {
+      "title": "学园偶像大师（学マス）",
+      "tag": "音乐养成",
+      "score": "10",
+      "status": "最爱",
+      "comment": "个人心中的音乐养成神作，演出、音乐与角色塑造都极其出色。"
+    },
+    {
+      "title": "魔法少女的魔女审判",
+      "tag": "文字冒险 / 悬疑",
+      "score": "9",
+      "status": "通关",
+      "comment": "除童年时期玩过的《胡侦探》外，人生中第一部完整通关的文字冒险游戏。"
+    },
+    {
+      "title": "博德之门 3",
+      "creator": "Larian Studios",
+      "tag": "CRPG",
+      "score": "8",
+      "status": "推荐",
+      "comment": "流程清晰、演出与自由度极高（相比之下前作《神界：原罪 2》的入门流程不太合我胃口）。"
+    },
+    {
+      "title": "星际争霸 2",
+      "creator": "Blizzard",
+      "tag": "RTS / 竞技",
+      "score": "8",
+      "status": "常玩"
+    },
+    {
+      "title": "Magicraft（魔法工艺）",
+      "tag": "肉鸽 / 动作",
+      "score": "8",
+      "status": "推荐",
+      "comment": "法术构筑很有创意，曾经非常沉迷。"
+    },
+    {
+      "title": "卡厄思梦境",
+      "tag": "二次元 / 卡牌肉鸽",
+      "score": "8",
+      "status": "推荐",
+      "comment": "体验很接近“二次元版《杀戮尖塔》”的手游。"
+    },
+    {
+      "title": "王之凝视",
+      "tag": "策略 / 肉鸽",
+      "score": "8",
+      "status": "推荐"
+    },
+    {
+      "title": "永恒轮回（Eternal Return）",
+      "tag": "MOBA / 生存竞技",
+      "score": "8",
+      "status": "收藏",
+      "comment": "带有很深的情怀分，偶尔还会想起过去游玩时的时光。"
+    },
+    {
+      "title": "冒险岛（怀旧服）",
+      "tag": "MMORPG",
+      "score": "8",
+      "status": "收藏"
+    },
+    {
+      "title": "流放之路 2",
+      "year": "2025",
+      "creator": "GGG",
+      "tag": "暗黑刷宝",
+      "score": "7",
+      "status": "在玩"
+    },
+    {
+      "title": "艾尔登法环：黑夜君临",
+      "tag": "动作 / 联机",
+      "score": "7",
+      "status": "通关"
+    },
+    {
+      "title": "HoloCure",
+      "tag": "幸存者 / 同人",
+      "score": "7",
+      "status": "推荐",
+      "comment": "内容非常扎实，曾经沉迷过一段时间。"
+    },
+    {
+      "title": "FINAL FANTASY XIV",
+      "tag": "MMORPG",
+      "score": "7",
+      "status": "收藏"
+    },
+    {
+      "title": "街头霸王 6",
+      "tag": "格斗",
+      "score": "7",
+      "status": "收藏",
+      "comment": "手感与对抗体验非常出色，但高强度练习实在太费手了，目前已暂别。"
+    },
+    {
+      "title": "漫威争锋",
+      "tag": "团队射击",
+      "score": "7",
+      "status": "在玩"
+    },
+    {
+      "title": "三角洲行动",
+      "tag": "战术射击",
+      "score": "7",
+      "status": "在玩"
+    },
+    {
+      "title": "王者万象棋",
+      "tag": "自走棋",
+      "score": "7",
+      "status": "在玩"
+    },
+    {
+      "title": "Dispatch",
+      "tag": "叙事 / 超级英雄",
+      "score": "7",
+      "status": "通关",
+      "comment": "美式超级英雄题材的互动故事。"
+    },
+    {
+      "title": "Criminal Border 1st offence",
+      "year": "2025",
+      "creator": "Purple software",
+      "tag": "视觉小说 / 都市",
+      "score": "6",
+      "status": "通关"
+    },
+    {
+      "title": "Moon Ghost",
+      "year": "2025",
+      "creator": "Purple software",
+      "tag": "视觉小说 / 未来科幻",
+      "score": "6",
+      "status": "通关"
+    },
+    {
+      "title": "圣女不死心",
+      "year": "2025",
+      "tag": "西方玄幻",
+      "score": "6",
+      "status": "通关"
+    },
+    {
+      "title": "光与影：33 号远征队",
+      "tag": "RPG",
+      "score": "5",
+      "status": "通关",
+      "comment": "美术风格非常出众，但整体玩法节奏对我而言一般。"
+    },
+    {
+      "title": "泡姆泡姆",
+      "tag": "合作 / 解谜",
+      "score": "5",
+      "status": "通关"
+    },
+    {
+      "title": "Beat Saber",
+      "tag": "VR 音游",
+      "status": "常玩"
+    },
+    {
+      "title": "NEEDY GIRL OVERDOSE（主播女孩重度依赖）",
+      "tag": "多结局 / 养成",
+      "status": "收藏"
+    },
+    {
+      "title": "中国式相亲",
+      "tag": "模拟 / 恋爱",
+      "status": "收藏"
+    },
+    {
+      "title": "天使☆騒々 RE-BOOT!",
+      "year": "2025",
+      "creator": "YUZU SOFT",
+      "tag": "视觉小说 / 校园",
+      "status": "收藏"
+    },
+    {
+      "title": "星光咖啡馆与死神之蝶",
+      "year": "2025",
+      "creator": "YUZU SOFT",
+      "tag": "视觉小说 / 奇幻",
+      "status": "收藏"
+    },
+    {
+      "title": "刹那にかける恋はなび",
+      "year": "2025",
+      "creator": "CRYSTALiA",
+      "tag": "视觉小说",
+      "status": "收藏"
+    },
+    {
+      "title": "千恋＊万花",
+      "year": "2025",
+      "creator": "YUZU SOFT",
+      "tag": "视觉小说 / 和风",
+      "status": "待玩"
+    }
+  ],
+  "movies": [
+    {
+      "title": "待补充电影清单",
+      "tag": "电影",
+      "status": "收藏",
+      "comment": "可以直接在 /admin/ 写作后台的「个人档案」里随时新增。"
+    }
+  ]
+}

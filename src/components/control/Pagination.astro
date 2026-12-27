@@ -1,0 +1,84 @@
+---
+import type { Page } from "astro";
+import { Icon } from "astro-icon/components";
+import { url } from "../../utils/url-utils";
+
+interface Props {
+	page: Page;
+	class?: string;
+	style?: string;
+}
+
+const { page, style, class: className } = Astro.props;
+const HIDDEN = -1;
+const ADJ_DIST = 2;
+const VISIBLE = ADJ_DIST * 2 + 1;
+
+let count = 1;
+let l = page.currentPage;
+let r = page.currentPage;
+while (0 < l - 1 && r + 1 <= page.lastPage && count + 2 <= VISIBLE) {
+	count += 2;
+	l--;
+	r++;
+}
+while (0 < l - 1 && count < VISIBLE) {
+	count++;
+	l--;
+}
+while (r + 1 <= page.lastPage && count < VISIBLE) {
+	count++;
+	r++;
+}
+
+let pages: number[] = [];
+if (l > 1) pages.push(1);
+if (l === 3) pages.push(2);
+if (l > 3) pages.push(HIDDEN);
+for (let i = l; i <= r; i++) pages.push(i);
+if (r < page.lastPage - 2) pages.push(HIDDEN);
+if (r === page.lastPage - 2) pages.push(page.lastPage - 1);
+if (r < page.lastPage) pages.push(page.lastPage);
+
+const getPageUrl = (p: number) => (p === 1 ? "/" : `/${p}/`);
+---
+
+{page.lastPage > 1 && (
+	<nav aria-label="分页导航" class:list={[className, "flex flex-row gap-2 justify-center items-center pt-2"]} style={style}>
+		<a
+			href={page.url.prev || ""}
+			aria-label={page.url.prev ? "上一页" : undefined}
+			class:list={["btn-card w-10 h-10 text-[var(--g-ink-black)]", { disabled: page.url.prev == undefined }]}
+		>
+			<Icon name="material-symbols:chevron-left-rounded" class="text-[22px]" />
+		</a>
+		<div class="flex flex-row items-center gap-1 rounded-full bg-[var(--g-surface)] p-1 shadow-[var(--g-shadow-1)]">
+			{pages.map((p) => {
+				if (p === HIDDEN) return <Icon name="material-symbols:more-horiz" class="mx-1 text-[var(--g-ink-quiet)]" />;
+				if (p === page.currentPage) {
+					return (
+						<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--g-primary)] text-[14px] font-medium text-[var(--g-on-primary)]">
+							{p}
+						</span>
+					);
+				}
+				return (
+					<a
+						href={url(getPageUrl(p))}
+						aria-label={`第 ${p} 页`}
+						class="flex h-9 w-9 items-center justify-center rounded-full text-[14px] font-medium text-[var(--g-ink-muted)] hover:bg-[var(--g-chip)] transition-colors"
+					>
+						{p}
+					</a>
+				);
+			})}
+		</div>
+		<a
+			href={page.url.next || ""}
+			aria-label={page.url.next ? "下一页" : undefined}
+			class:list={["btn-card w-10 h-10 text-[var(--g-ink-black)]", { disabled: page.url.next == undefined }]}
+		>
+			<Icon name="material-symbols:chevron-right-rounded" class="text-[22px]" />
+		</a>
+	</nav>
+)}

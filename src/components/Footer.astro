@@ -1,0 +1,18 @@
+---
+import { profileConfig } from "../config";
+import { url } from "../utils/url-utils";
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="relative z-10 mt-auto px-6 pb-5 pt-4 text-center text-[13px] leading-[17px] text-[var(--g-ink-muted)]">
+	<span>&copy; {currentYear} {profileConfig.name}</span>
+	<span class="mx-1.5 opacity-45">·</span>
+	<a href={url("/about/")} class="link-underline hover:text-[var(--g-link)]">关于本站</a>
+	<span class="mx-1.5 opacity-45">·</span>
+	<a href={url("/rss.xml")} target="_blank" rel="noopener" class="link-underline hover:text-[var(--g-link)]">RSS</a>
+	<span class="mx-1.5 opacity-45">·</span>
+	<a href={url("/sitemap-index.xml")} target="_blank" rel="noopener" class="link-underline hover:text-[var(--g-link)]">Sitemap</a>
+	<span class="mx-1.5 opacity-45">·</span>
+	<a href={url("/admin/")} data-no-swup class="link-underline hover:text-[var(--g-link)]">写作后台</a>
+</footer>

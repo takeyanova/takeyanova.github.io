@@ -1,0 +1,65 @@
+---
+import { Icon } from "astro-icon/components";
+import { geminiShellConfig } from "../../config";
+import { url } from "../../utils/url-utils";
+import LightDarkSwitch from "../LightDarkSwitch.svelte";
+---
+
+<header class="sticky top-0 z-30 flex h-14 w-full items-center justify-between px-4 md:px-6 bg-[var(--g-canvas-blur)] backdrop-blur-md">
+	<!-- Left: Mobile drawer button + Desktop rail expand button (when collapsed) -->
+	<div class="flex items-center gap-2">
+		<button
+			type="button"
+			id="mobile-rail-open-btn"
+			aria-label="打开导航栏"
+			class="gemini-icon-btn inline-flex h-9 w-9 lg:hidden"
+		>
+			<Icon name="material-symbols:menu-rounded" class="text-[22px]" />
+		</button>
+
+		<button
+			type="button"
+			id="rail-expand-btn"
+			aria-label="展开侧边栏"
+			title="展开侧边栏"
+			class="gemini-icon-btn h-9 w-9"
+		>
+			<Icon name="material-symbols:left-panel-open-outline-rounded" class="text-[20px]" />
+		</button>
+
+		<a
+			href={url("/")}
+			class="inline-flex items-center gap-2 rounded-full px-2 py-1 text-[15px] font-normal text-[var(--g-ink)] lg:hidden"
+		>
+			<span>{geminiShellConfig.brandName}</span>
+		</a>
+	</div>
+
+	<!-- Right: Google Blue text links + Subtle Theme Toggle + Secondary Pill + Primary Sky Pill -->
+	<div class="flex items-center gap-1.5 sm:gap-2">
+		<nav class="hidden md:flex items-center gap-0.5 mr-1" aria-label="快捷入口">
+			<a href={url("/profile/")} class="gemini-text-link">个人档案</a>
+			<a href={url("/archive/")} class="gemini-text-link">文章归档</a>
+			<a href={url("/about/")} class="gemini-text-link">关于</a>
+		</nav>
+
+		<LightDarkSwitch client:only="svelte" />
+
+		<a
+			href={`${url(geminiShellConfig.adminUrl)}#/collections/posts/new`}
+			data-no-swup
+			class="gemini-pill-chip hidden sm:inline-flex gap-1.5 pl-2.5 pr-3.5"
+		>
+			<Icon name="material-symbols:add-rounded" class="text-[18px]" />
+			<span>{geminiShellConfig.newPostLabel}</span>
+		</a>
+
+		<a
+			href={url(geminiShellConfig.adminUrl)}
+			data-no-swup
+			class="gemini-pill-primary px-4"
+		>
+			{geminiShellConfig.adminLabel}
+		</a>
+	</div>
+</header>

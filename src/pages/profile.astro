@@ -1,0 +1,287 @@
+---
+import { Icon } from "astro-icon/components";
+import { profileDetails, type ArchiveItem } from "../data/profile";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const statusStyle = (status?: ArchiveItem["status"]) => {
+	switch (status) {
+		case "最爱":
+		case "强烈推荐":
+			return "bg-[var(--g-primary)] text-[var(--g-on-primary)] font-medium";
+		case "推荐":
+		case "在玩":
+		case "在看":
+		case "常玩":
+			return "bg-[var(--g-chip)] text-[var(--g-ink-black)] font-medium";
+		default:
+			return "bg-[var(--g-canvas)] text-[var(--g-ink-quiet)]";
+	}
+};
+
+const groupByYear = (items: ArchiveItem[]) => {
+	const map = new Map<string, ArchiveItem[]>();
+	for (const item of items) {
+		const key = item.year ?? "精选";
+		if (!map.has(key)) map.set(key, []);
+		map.get(key)!.push(item);
+	}
+	return Array.from(map.entries()).sort((a, b) => b[0].localeCompare(a[0]));
+};
+
+const mediaSections = [
+	{
+		id: "anime",
+		title: "动漫记录",
+		icon: "material-symbols:live-tv-outline-rounded",
+		items: profileDetails.anime,
+		showByYear: true,
+	},
+	{
+		id: "novels",
+		title: "小说书单",
+		icon: "material-symbols:menu-book-outline-rounded",
+		items: profileDetails.novels,
+		showByYear: true,
+	},
+	{
+		id: "games",
+		title: "游戏档案",
+		icon: "material-symbols:sports-esports-outline-rounded",
+		items: profileDetails.games,
+		showByYear: false,
+	},
+	{
+		id: "movies",
+		title: "电影清单",
+		icon: "material-symbols:movie-outline-rounded",
+		items: profileDetails.movies,
+		showByYear: false,
+	},
+];
+---
+
+<MainGridLayout
+	title="个人档案"
+	description="记录我的音乐偏好、动漫、小说、游戏、兴趣爱好与性格特点。"
+	showGlow={true}
+>
+	<div class="flex flex-col gap-6 pt-6 pb-8">
+		<!-- Gemini Page Header (28px light heading + 17px subtitle) -->
+		<header class="text-center max-w-[680px] mx-auto px-2">
+			<div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--g-surface)] shadow-[var(--g-shadow-1)] text-[var(--g-ink)]">
+				<Icon name="material-symbols:person-outline-rounded" class="text-[24px]" />
+			</div>
+			<h1 class="text-[28px] leading-[36px] font-[350] text-[var(--g-ink)]">
+				个人档案
+			</h1>
+			<p class="mt-3 text-[16px] leading-[24px] text-[var(--g-ink-muted)]">
+				{profileDetails.intro}
+			</p>
+
+			<!-- Rounded Pill Quick Jump Navigation -->
+			<div class="mt-6 flex flex-wrap justify-center gap-2">
+				<a href="#music" class="gemini-pill-chip h-9 px-4 text-[13px]">音乐偏好</a>
+				<a href="#anime" class="gemini-pill-chip h-9 px-4 text-[13px]">动漫 ({profileDetails.anime.length})</a>
+				<a href="#novels" class="gemini-pill-chip h-9 px-4 text-[13px]">小说 ({profileDetails.novels.length})</a>
+				<a href="#games" class="gemini-pill-chip h-9 px-4 text-[13px]">游戏 ({profileDetails.games.length})</a>
+				<a href="#movies" class="gemini-pill-chip h-9 px-4 text-[13px]">电影</a>
+			</div>
+		</header>
+
+		<!-- Basic Info Grid (Tonal White Surface, Zero Borders) -->
+		<section class="gemini-surface-card p-6 md:p-8">
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+				{profileDetails.basics.map((row) => (
+					<div class="rounded-[20px] bg-[var(--g-canvas)] px-5 py-3.5">
+						<div class="text-[12px] text-[var(--g-ink-quiet)] mb-0.5">{row.label}</div>
+						<div class="text-[15px] leading-[20px] font-[450] text-[var(--g-ink)]">{row.value}</div>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<!-- Personality & Hobbies -->
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			<section class="gemini-surface-card p-6 md:p-7">
+				<h2 class="flex items-center gap-2.5 text-[18px] leading-[24px] font-[400] text-[var(--g-ink)] mb-4">
+					<Icon name="material-symbols:mood-outline-rounded" class="text-[20px] text-[var(--g-link)]" />
+					<span>性格特点</span>
+				</h2>
+				<ul class="space-y-3 text-[14px] leading-[22px] text-[var(--g-ink-muted)]">
+					{profileDetails.personality.map((item) => (
+						<li class="flex items-start gap-2.5">
+							<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--g-link)]"></span>
+							<span>{item}</span>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="gemini-surface-card p-6 md:p-7">
+				<h2 class="flex items-center gap-2.5 text-[18px] leading-[24px] font-[400] text-[var(--g-ink)] mb-4">
+					<Icon name="material-symbols:favorite-outline-rounded" class="text-[20px] text-[var(--g-link)]" />
+					<span>兴趣爱好</span>
+				</h2>
+				<div class="flex flex-col gap-2.5">
+					{profileDetails.hobbies.map((hobby) => (
+						<div class="flex items-baseline justify-between gap-3 rounded-[18px] bg-[var(--g-canvas)] px-4 py-2.5">
+							<span class="text-[14px] font-[540] text-[var(--g-ink)] shrink-0">
+								{hobby.name}
+							</span>
+							<span class="text-[13px] text-[var(--g-ink-quiet)] text-right">
+								{hobby.desc}
+							</span>
+						</div>
+					))}
+				</div>
+			</section>
+		</div>
+
+		<!-- Music Preferences (Grouped Pill Chips) -->
+		<section id="music" class="gemini-surface-card p-6 md:p-8 scroll-mt-20">
+			<div class="flex items-center justify-between gap-3 mb-5">
+				<h2 class="flex items-center gap-2.5 text-[22px] leading-[30px] font-[350] text-[var(--g-ink)]">
+					<Icon name="fa6-solid:music" class="text-[18px] text-[var(--g-link)]" />
+					<span>喜欢的音乐人 / 歌手 / 企划</span>
+				</h2>
+				<span class="rounded-full bg-[var(--g-chip)] px-3 py-1 text-[12px] text-[var(--g-ink-muted)]">
+					按风格分组
+				</span>
+			</div>
+
+			<div class="flex flex-col gap-4">
+				{profileDetails.musicGroups.map((group) => (
+					<div class="rounded-[24px] bg-[var(--g-canvas)] p-5">
+						<div class="text-[15px] leading-[20px] font-[540] text-[var(--g-ink)]">
+							{group.category}
+						</div>
+						<p class="mt-1 text-[13px] leading-[18px] text-[var(--g-ink-quiet)]">
+							{group.description}
+						</p>
+						<div class="mt-3.5 flex flex-wrap gap-2">
+							{group.artists.map((artist) => {
+								const isFav = artist.includes("最爱") || artist.includes("强烈推荐");
+								return (
+									<span
+										class:list={[
+											"rounded-full px-3 py-1 text-[13px] leading-[17px]",
+											isFav
+												? "bg-[var(--g-primary)] text-[var(--g-on-primary)] font-medium"
+												: "bg-[var(--g-surface)] text-[var(--g-ink)]",
+										]}
+									>
+										{artist}
+									</span>
+								);
+							})}
+						</div>
+					</div>
+				))}
+			</div>
+
+			<div class="mt-5 rounded-[20px] bg-[var(--g-canvas)] px-5 py-3.5 text-[13px] leading-[20px] text-[var(--g-ink-quiet)]">
+				音乐播放器接口已预留：当前默认零第三方音频脚本，保证首屏速度与安全性；后续需要接入网易云/本地音频时可直接挂载在此处。
+			</div>
+		</section>
+
+		<!-- Anime / Novels / Games / Movies -->
+		{mediaSections.map((section) => (
+			<section id={section.id} class="gemini-surface-card p-6 md:p-8 scroll-mt-20">
+				<div class="flex items-center justify-between gap-3 mb-5">
+					<h2 class="flex items-center gap-2.5 text-[22px] leading-[30px] font-[350] text-[var(--g-ink)]">
+						<Icon name={section.icon} class="text-[22px] text-[var(--g-link)]" />
+						<span>{section.title}</span>
+					</h2>
+					<span class="rounded-full bg-[var(--g-chip)] px-3 py-1 text-[12px] text-[var(--g-ink-muted)]">
+						共 {section.items.length} 部
+					</span>
+				</div>
+
+				{section.showByYear ? (
+					<div class="flex flex-col gap-6">
+						{groupByYear(section.items).map(([year, items]) => (
+							<div>
+								<div class="mb-3 flex items-center gap-2.5">
+									<span class="rounded-full bg-[var(--g-chip)] px-3 py-0.5 font-mono text-[13px] font-[540] text-[var(--g-ink-black)]">
+										{year}
+									</span>
+									<span class="text-[12px] text-[var(--g-ink-quiet)]">{items.length} 部</span>
+								</div>
+								<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+									{items.map((item) => (
+										<div class="rounded-[20px] bg-[var(--g-canvas)] p-4 transition-colors hover:bg-[var(--g-chip-soft)]">
+											<div class="flex items-start justify-between gap-2">
+												<div class="min-w-0">
+													<div class="text-[15px] leading-[20px] font-[540] text-[var(--g-ink)]">
+														{item.title}
+													</div>
+													<div class="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-[var(--g-ink-quiet)]">
+														{item.creator && <span>{item.creator}</span>}
+														{item.tag && <span>{item.tag}</span>}
+													</div>
+												</div>
+												<div class="flex items-center gap-1.5 shrink-0">
+													{item.score && (
+														<span class="rounded-full bg-[var(--g-surface)] px-2.5 py-0.5 font-mono text-[12px] font-[540] text-[var(--g-ink)]">
+															{item.score}
+														</span>
+													)}
+													{item.status && (
+														<span class:list={["rounded-full px-2.5 py-0.5 text-[11px]", statusStyle(item.status)]}>
+															{item.status}
+														</span>
+													)}
+												</div>
+											</div>
+											{item.comment && (
+												<p class="mt-2.5 text-[13px] leading-[19px] text-[var(--g-ink-muted)]">
+													{item.comment}
+												</p>
+											)}
+										</div>
+									))}
+								</div>
+							</div>
+						))}
+					</div>
+				) : (
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+						{section.items.map((item) => (
+							<div class="rounded-[20px] bg-[var(--g-canvas)] p-4 transition-colors hover:bg-[var(--g-chip-soft)]">
+								<div class="flex items-start justify-between gap-2">
+									<div class="min-w-0">
+										<div class="text-[15px] leading-[20px] font-[540] text-[var(--g-ink)]">
+											{item.title}
+										</div>
+										<div class="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-[var(--g-ink-quiet)]">
+											{item.creator && <span>{item.creator}</span>}
+											{item.tag && <span>{item.tag}</span>}
+											{item.year && <span class="font-mono">· {item.year}</span>}
+										</div>
+									</div>
+									<div class="flex items-center gap-1.5 shrink-0">
+										{item.score && (
+											<span class="rounded-full bg-[var(--g-surface)] px-2.5 py-0.5 font-mono text-[12px] font-[540] text-[var(--g-ink)]">
+												{item.score}
+											</span>
+										)}
+										{item.status && (
+											<span class:list={["rounded-full px-2.5 py-0.5 text-[11px]", statusStyle(item.status)]}>
+												{item.status}
+											</span>
+										)}
+									</div>
+								</div>
+								{item.comment && (
+									<p class="mt-2.5 text-[13px] leading-[19px] text-[var(--g-ink-muted)]">
+										{item.comment}
+									</p>
+								)}
+							</div>
+						))}
+					</div>
+				)}
+			</section>
+		))}
+	</div>
+</MainGridLayout>

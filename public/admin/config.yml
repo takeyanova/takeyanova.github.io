@@ -1,0 +1,191 @@
+# Sveltia CMS 配置文件（GitHub Pages + Fine-grained PAT 直连模式，无需 OAuth 代理）
+#
+# 使用说明：
+# 1. 将下方 backend.repo 替换为你的真实 "GitHub用户名/仓库名"
+#    - 个人主页仓库示例：yourname/yourname.github.io（推荐，访问地址 https://yourname.github.io）
+#    - 项目仓库示例：yourname/my-blog（若使用项目仓库，还请把下方 public_folder 改为 /my-blog/images/uploads）
+# 2. 本地调试：运行 pnpm dev 后用 Chrome / Edge 打开 http://localhost:4321/admin/
+#    点击「使用本地仓库」选择本项目目录即可零登录离线读写文件。
+# 3. 线上写作：打开 https://<你的用户名>.github.io/admin/ → 点击「使用访问令牌登录」粘贴 Fine-grained PAT 即可。
+
+backend:
+  name: github
+  repo: takeyanova/takeyanova.github.io
+  branch: main
+
+locale: zh_Hans
+
+# 拖拽上传的图片随仓库存入 public/images/uploads/，Astro 构建后可直接被前台引用
+# 若使用项目仓库（非 <用户名>.github.io），请将 public_folder 改为 "/<仓库名>/images/uploads"
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: 文章管理
+    label_singular: 文章
+    folder: src/content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}} ({{published}})"
+    sortable_fields:
+      fields: ["published", "title"]
+      default:
+        field: published
+        direction: descending
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+        required: true
+      - label: 发布日期
+        name: published
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: true
+      - label: 更新日期（可选）
+        name: updated
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - label: 摘要
+        name: description
+        widget: text
+        required: false
+        default: ""
+      - label: 分类
+        name: category
+        widget: string
+        required: false
+        default: "随笔"
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        default: []
+      - label: 封面图（可选，支持直接拖拽上传）
+        name: image
+        widget: image
+        required: false
+      - label: 草稿（勾选后构建时不公开显示）
+        name: draft
+        widget: boolean
+        default: false
+        required: false
+      - label: 正文（支持所见即所得 / Raw Markdown / 代码块 / 数学公式）
+        name: body
+        widget: markdown
+        required: true
+
+  - name: pages
+    label: 档案与单页
+    files:
+      - name: profile
+        label: 个人档案（音乐 / 动漫 / 小说 / 游戏 / 电影）
+        file: src/data/profile.json
+        fields:
+          - label: 主标题
+            name: headline
+            widget: string
+          - label: 个人简介
+            name: intro
+            widget: text
+          - label: 基本信息卡片
+            name: basics
+            widget: list
+            fields:
+              - { label: 标题, name: label, widget: string }
+              - { label: 内容, name: value, widget: string }
+          - label: 性格特点
+            name: personality
+            widget: list
+            field: { label: 描述, name: item, widget: text }
+          - label: 兴趣爱好
+            name: hobbies
+            widget: list
+            fields:
+              - { label: 名称, name: name, widget: string }
+              - { label: 说明, name: desc, widget: string }
+          - label: 喜欢的音乐分组
+            name: musicGroups
+            widget: list
+            fields:
+              - { label: 分组名, name: category, widget: string }
+              - { label: 简介, name: description, widget: text }
+              - label: 歌手 / 企划列表
+                name: artists
+                widget: list
+                field: { label: 名称, name: artist, widget: string }
+          - label: 动漫记录
+            name: anime
+            widget: list
+            fields:
+              - { label: 作品名, name: title, widget: string }
+              - { label: 年份, name: year, widget: string, required: false }
+              - { label: 标签, name: tag, widget: string, required: false }
+              - { label: 评分, name: score, widget: string, required: false }
+              - label: 状态
+                name: status
+                widget: select
+                options: ["最爱", "强烈推荐", "推荐", "在看", "已看", "收藏"]
+                required: false
+              - { label: 短评, name: comment, widget: text, required: false }
+          - label: 小说书单
+            name: novels
+            widget: list
+            fields:
+              - { label: 书名, name: title, widget: string }
+              - { label: 年份, name: year, widget: string, required: false }
+              - { label: 作者, name: creator, widget: string, required: false }
+              - { label: 标签, name: tag, widget: string, required: false }
+              - { label: 评分, name: score, widget: string, required: false }
+              - label: 状态
+                name: status
+                widget: select
+                options: ["最爱", "强烈推荐", "推荐", "在看", "已看", "收藏"]
+                required: false
+              - { label: 短评, name: comment, widget: text, required: false }
+          - label: 游戏档案
+            name: games
+            widget: list
+            fields:
+              - { label: 游戏名, name: title, widget: string }
+              - { label: 年份, name: year, widget: string, required: false }
+              - { label: 开发/发行商, name: creator, widget: string, required: false }
+              - { label: 标签, name: tag, widget: string, required: false }
+              - { label: 评分, name: score, widget: string, required: false }
+              - label: 状态
+                name: status
+                widget: select
+                options: ["最爱", "强烈推荐", "推荐", "常玩", "在玩", "通关", "收藏", "待玩"]
+                required: false
+              - { label: 短评, name: comment, widget: text, required: false }
+          - label: 电影清单
+            name: movies
+            widget: list
+            fields:
+              - { label: 片名, name: title, widget: string }
+              - { label: 年份, name: year, widget: string, required: false }
+              - { label: 导演, name: creator, widget: string, required: false }
+              - { label: 标签, name: tag, widget: string, required: false }
+              - { label: 评分, name: score, widget: string, required: false }
+              - label: 状态
+                name: status
+                widget: select
+                options: ["最爱", "强烈推荐", "推荐", "已看", "收藏"]
+                required: false
+              - { label: 短评, name: comment, widget: text, required: false }
+
+      - name: about
+        label: 关于本站
+        file: src/content/spec/about.md
+        fields:
+          - label: 正文
+            name: body
+            widget: markdown

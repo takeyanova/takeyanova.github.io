@@ -1,0 +1,28 @@
+---
+import ArchivePanel from "@components/ArchivePanel.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+import { getSortedPostsList } from "../utils/content-utils";
+
+const sortedPostsList = await getSortedPostsList();
+---
+
+<MainGridLayout title={i18n(I18nKey.archive)}>
+	<div class="pt-6 pb-8">
+		<header class="mb-6 text-center">
+			<div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--g-surface)] shadow-[var(--g-shadow-1)] text-[var(--g-ink)]">
+				<Icon name="material-symbols:inventory-2-outline-rounded" class="text-[22px]" />
+			</div>
+			<h1 class="text-[28px] leading-[36px] font-[350] text-[var(--g-ink)]">
+				文章归档
+			</h1>
+			<p class="mt-2 text-[15px] leading-[22px] text-[var(--g-ink-muted)]">
+				按时间轴沉淀下来的所有记录，共 {sortedPostsList.length} 篇。
+			</p>
+		</header>
+
+		<ArchivePanel sortedPosts={sortedPostsList} client:only="svelte" />
+	</div>
+</MainGridLayout>
