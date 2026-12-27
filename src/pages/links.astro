@@ -1,0 +1,195 @@
+---
+import { Icon } from "astro-icon/components";
+import linksData from "../data/links.json";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+const categoryNames = ["全部", ...linksData.categories.map((c) => c.name)];
+const totalCount = linksData.categories.reduce(
+	(sum, cat) => sum + cat.items.length,
+	0,
+);
+
+const getDomain = (raw: string) => {
+	try {
+		return new URL(raw).hostname.replace(/^www\./, "");
+	} catch {
+		return "";
+	}
+};
+---
+
+<MainGridLayout
+	title={linksData.title}
+	description={linksData.subtitle}
+	showGlow={true}
+>
+	<div class="pt-6 pb-12">
+		<!-- Gemini Page Header -->
+		<header class="mx-auto mb-8 max-w-[680px] text-center px-2">
+			<div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--g-surface)] shadow-[var(--g-shadow-1)] text-[var(--g-ink)]">
+				<Icon name="material-symbols:explore-outline-rounded" class="text-[24px]" />
+			</div>
+			<h1 class="text-[28px] sm:text-[32px] leading-[38px] font-[350] text-[var(--g-ink)]">
+				{linksData.title}
+			</h1>
+			<p class="mt-2.5 text-[15px] sm:text-[16px] leading-[24px] text-[var(--g-ink-muted)]">
+				{linksData.subtitle}（共收录 {totalCount} 个站点）
+			</p>
+
+			<!-- 搜索胶囊 -->
+			<div class="mt-6 mx-auto max-w-[520px]">
+				<div class="flex h-12 w-full items-center rounded-full bg-[var(--g-surface)] px-4 shadow-[var(--g-shadow-2)]">
+					<Icon name="material-symbols:search-rounded" class="text-[20px] shrink-0 text-[var(--g-ink-icon)]" />
+					<input
+						id="links-search"
+						type="search"
+						placeholder="快速检索站点名、简介或标签..."
+						aria-label="检索常用站点"
+						class="mx-2.5 h-full min-w-0 flex-1 bg-transparent text-[15px] text-[var(--g-ink)] placeholder:text-[var(--g-ink-quiet)] outline-none"
+					/>
+				</div>
+			</div>
+
+			<!-- 分类过滤胶囊 -->
+			<div class="mt-4 flex flex-wrap justify-center gap-2" id="links-filters">
+				{categoryNames.map((name, i) => (
+					<button
+						type="button"
+						data-cat={name}
+						class:list={[
+							"links-filter-btn rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
+							i === 0
+								? "bg-[var(--g-primary)] text-[var(--g-on-primary)] font-medium"
+								: "bg-[var(--g-surface)] text-[var(--g-ink-muted)] shadow-[var(--g-shadow-1)] hover:bg-[var(--g-chip)]",
+						]}
+					>
+						{name}
+					</button>
+				))}
+			</div>
+		</header>
+
+		<!-- 分组站点网格 -->
+		<div id="links-container" class="flex flex-col gap-6">
+			{linksData.categories.map((cat) => (
+				<section class="links-section gemini-surface-card p-6 md:p-7" data-cat={cat.name}>
+					<div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+						<div>
+							<h2 class="text-[19px] leading-[26px] font-[400] text-[var(--g-ink)]">
+								{cat.name}
+							</h2>
+							{cat.description && (
+								<p class="mt-0.5 text-[13px] leading-[18px] text-[var(--g-ink-quiet)]">
+									{cat.description}
+								</p>
+							)}
+						</div>
+						<span class="rounded-full bg-[var(--g-chip)] px-2.5 py-0.5 text-[12px] text-[var(--g-ink-muted)]">
+							{cat.items.length} 个
+						</span>
+					</div>
+
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+						{cat.items.map((item) => (
+							<a
+								href={item.url}
+								target="_blank"
+								rel="noopener noreferrer nofollow"
+								data-search={`${item.name} ${item.desc ?? ""} ${item.tag ?? ""} ${cat.name} ${getDomain(item.url)}`.toLowerCase()}
+								class="link-card group flex flex-col justify-between rounded-[20px] bg-[var(--g-canvas)] p-4 transition-all duration-200 hover:bg-[var(--g-chip-soft)] hover:-translate-y-0.5"
+							>
+								<div>
+									<div class="flex items-start justify-between gap-2">
+										<span class="text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
+											{item.name}
+										</span>
+										{item.tag && (
+											<span class="shrink-0 rounded-full bg-[var(--g-surface)] px-2 py-0.5 text-[11px] text-[var(--g-ink-muted)]">
+												{item.tag}
+											</span>
+										)}
+									</div>
+									{item.desc && (
+										<p class="mt-1.5 line-clamp-2 text-[12.5px] leading-[18px] text-[var(--g-ink-muted)]">
+											{item.desc}
+										</p>
+									)}
+								</div>
+
+								<div class="mt-3 flex items-center justify-between text-[11.5px] text-[var(--g-ink-quiet)]">
+									<span class="truncate font-mono">{getDomain(item.url)}</span>
+									<Icon name="material-symbols:arrow-outward-rounded" class="text-[14px] shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--g-link)] group-hover:opacity-100" />
+								</div>
+							</a>
+						))}
+					</div>
+				</section>
+			))}
+		</div>
+
+		<div
+			id="links-empty"
+			class="hidden gemini-surface-card mt-4 px-6 py-10 text-center text-[14px] text-[var(--g-ink-quiet)]"
+		>
+			没有找到匹配的站点，换个关键词或切换分类试试。
+		</div>
+	</div>
+</MainGridLayout>
+
+<script is:inline>
+	function initLinksPage() {
+		const searchInput = document.getElementById("links-search");
+		const buttons = Array.from(document.querySelectorAll(".links-filter-btn"));
+		const sections = Array.from(document.querySelectorAll(".links-section"));
+		const emptyEl = document.getElementById("links-empty");
+		if (!searchInput || !sections.length) return;
+
+		let activeCat = "全部";
+
+		const apply = () => {
+			const q = (searchInput.value || "").trim().toLowerCase();
+			let totalVisible = 0;
+
+			for (const sec of sections) {
+				const catName = sec.getAttribute("data-cat") || "";
+				const catMatch = activeCat === "全部" || catName === activeCat;
+				let secVisible = 0;
+
+				const cards = sec.querySelectorAll(".link-card");
+				for (const card of cards) {
+					const hay = card.getAttribute("data-search") || "";
+					const show = catMatch && (!q || hay.includes(q));
+					card.style.display = show ? "" : "none";
+					if (show) secVisible++;
+				}
+
+				sec.style.display = secVisible > 0 ? "" : "none";
+				totalVisible += secVisible;
+			}
+
+			if (emptyEl) emptyEl.classList.toggle("hidden", totalVisible > 0);
+		};
+
+		for (const btn of buttons) {
+			btn.addEventListener("click", () => {
+				activeCat = btn.getAttribute("data-cat") || "全部";
+				for (const other of buttons) {
+					const isActive = other === btn;
+					other.classList.toggle("bg-[var(--g-primary)]", isActive);
+					other.classList.toggle("text-[var(--g-on-primary)]", isActive);
+					other.classList.toggle("font-medium", isActive);
+					other.classList.toggle("bg-[var(--g-surface)]", !isActive);
+					other.classList.toggle("text-[var(--g-ink-muted)]", !isActive);
+				}
+				apply();
+			});
+		}
+
+		searchInput.addEventListener("input", apply);
+	}
+
+	initLinksPage();
+	const attachLinks = () => window.swup?.hooks?.on("page:view", initLinksPage);
+	if (window.swup) attachLinks();
+	else document.addEventListener("swup:enable", attachLinks);
+</script>

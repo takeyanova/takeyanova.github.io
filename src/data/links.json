@@ -1,0 +1,216 @@
+{
+  "title": "常用导航",
+  "subtitle": "日常打开频率最高的 AI 资讯、深度阅读、行业动态与效率工具。",
+  "categories": [
+    {
+      "name": "国内 AI 资讯与社区",
+      "description": "中文世界更新快、信噪比高的 AI 新闻、产品评测与实战分享。",
+      "items": [
+        {
+          "name": "机器之心",
+          "url": "https://www.jiqizhixin.com/",
+          "desc": "国内老牌 AI 媒体，专注大模型、论文解读与产业动态。",
+          "tag": "资讯"
+        },
+        {
+          "name": "量子位",
+          "url": "https://www.qbitai.com/",
+          "desc": "追踪 AI 新模型发布、开源项目与科技前沿的中文快讯。",
+          "tag": "快讯"
+        },
+        {
+          "name": "WaytoAGI",
+          "url": "https://www.waytoagi.com/",
+          "desc": "覆盖全面的中文 AI 知识库，汇总教程、工具与实践案例。",
+          "tag": "知识库"
+        },
+        {
+          "name": "少数派",
+          "url": "https://sspai.com/",
+          "desc": "数字生活、效率工具与 AI 工作流深度好文。",
+          "tag": "阅读"
+        },
+        {
+          "name": "掘金",
+          "url": "https://juejin.cn/",
+          "desc": "中文开发者社区，前端、AI 应用与工程实战文章丰富。",
+          "tag": "社区"
+        },
+        {
+          "name": "LINUX DO",
+          "url": "https://linux.do/",
+          "desc": "活跃的技术与 AI 玩家社区，讨论氛围务实、信息新鲜。",
+          "tag": "社区"
+        },
+        {
+          "name": "V2EX",
+          "url": "https://www.v2ex.com/",
+          "desc": "创意工作者与开发者聚集地，常有高质量工具推荐。",
+          "tag": "社区"
+        },
+        {
+          "name": "36氪",
+          "url": "https://36kr.com/",
+          "desc": "科技创业、AI 商业化与互联网行业深度报道。",
+          "tag": "商业"
+        }
+      ]
+    },
+    {
+      "name": "海外 AI 前沿 · 榜单 · 开源",
+      "description": "一手模型动态、客观排行榜、论文与开源仓库入口。",
+      "items": [
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/",
+          "desc": "全球最大的开源模型、数据集与 AI Demo 社区。",
+          "tag": "开源"
+        },
+        {
+          "name": "LMArena",
+          "url": "https://lmarena.ai/",
+          "desc": "基于盲测投票的大语言模型实时综合排行榜。",
+          "tag": "榜单"
+        },
+        {
+          "name": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/",
+          "desc": "直观对比各家大模型的速度、价格、上下文与智能水平。",
+          "tag": "评测"
+        },
+        {
+          "name": "OpenRouter",
+          "url": "https://openrouter.ai/",
+          "desc": "聚合主流模型的调用趋势与定价排行，选模型很直观。",
+          "tag": "模型"
+        },
+        {
+          "name": "arXiv CS.AI",
+          "url": "https://arxiv.org/list/cs.AI/recent",
+          "desc": "最新人工智能论文预印本，第一时间看研究风向。",
+          "tag": "论文"
+        },
+        {
+          "name": "GitHub Trending",
+          "url": "https://github.com/trending",
+          "desc": "每日全球最火开源项目榜，发现新工具必备。",
+          "tag": "开源"
+        },
+        {
+          "name": "Product Hunt",
+          "url": "https://www.producthunt.com/",
+          "desc": "海外新产品首发平台，每天都有大量 AI 创意应用。",
+          "tag": "产品"
+        },
+        {
+          "name": "The Rundown AI",
+          "url": "https://www.therundown.ai/",
+          "desc": "高口碑英文 AI 日报，每天五分钟掌握全球重点动态。",
+          "tag": "日报"
+        }
+      ]
+    },
+    {
+      "name": "深度阅读 · 创作者 · X / Medium",
+      "description": "值得长期追更的英文技术社区、长文平台与高质量视角。",
+      "items": [
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/",
+          "desc": "全球程序员与创业者每天都在刷的高密度信息流。",
+          "tag": "讨论"
+        },
+        {
+          "name": "Medium",
+          "url": "https://medium.com/",
+          "desc": "汇聚大量 AI 实践、设计思考与独立开发者复盘长文。",
+          "tag": "长文"
+        },
+        {
+          "name": "Substack",
+          "url": "https://substack.com/",
+          "desc": "高质量独立通讯与深度专栏平台。",
+          "tag": "专栏"
+        },
+        {
+          "name": "X / 探索",
+          "url": "https://x.com/explore",
+          "desc": "一手海外研究者、开发者与产品动态发源地。",
+          "tag": "动态"
+        },
+        {
+          "name": "Andrej Karpathy (X)",
+          "url": "https://x.com/karpathy",
+          "desc": "前 OpenAI 核心成员，AI 科普与工程洞察必看账号。",
+          "tag": "创作者"
+        },
+        {
+          "name": "Simon Willison's Blog",
+          "url": "https://simonwillison.net/",
+          "desc": "更新极勤的独立技术博客，大模型实战与工具笔记天花板。",
+          "tag": "博客"
+        },
+        {
+          "name": "阮一峰的网络日志",
+          "url": "https://www.ruanyifeng.com/blog/",
+          "desc": "每周五《科技爱好者周刊》，精选有趣的新技术与文章。",
+          "tag": "周刊"
+        }
+      ]
+    },
+    {
+      "name": "Web3 · 加密资讯",
+      "description": "链上行业动态、研究报告与数据看板。",
+      "items": [
+        {
+          "name": "Odaily 星球日报",
+          "url": "https://www.odaily.news/zh-CN",
+          "desc": "中文区块链与加密货币专业资讯、快讯与深度研报平台。",
+          "tag": "资讯"
+        },
+        {
+          "name": "PANews",
+          "url": "https://www.panewslab.com/zh",
+          "desc": "聚焦 Web3 与加密行业的原创深度报道与数据解读。",
+          "tag": "研报"
+        },
+        {
+          "name": "DefiLlama",
+          "url": "https://defillama.com/",
+          "desc": "透明直观的跨链 DeFi TVL 与协议数据看板。",
+          "tag": "数据"
+        }
+      ]
+    },
+    {
+      "name": "日常实用工具",
+      "description": "写文章、查图标、做页面时顺手就用的轻量工具。",
+      "items": [
+        {
+          "name": "Icones",
+          "url": "https://icones.js.org/",
+          "desc": "海量开源矢量图标快速搜索与复制。",
+          "tag": "图标"
+        },
+        {
+          "name": "Excalidraw",
+          "url": "https://excalidraw.com/",
+          "desc": "手绘风白板工具，画架构图、思路草图极度顺手。",
+          "tag": "画图"
+        },
+        {
+          "name": "Carbon",
+          "url": "https://carbon.now.sh/",
+          "desc": "把代码片段快速生成高颜值配图。",
+          "tag": "美图"
+        },
+        {
+          "name": "Squoosh",
+          "url": "https://squoosh.app/",
+          "desc": "Google 开源的浏览器端图片压缩工具，本地处理更隐私。",
+          "tag": "压缩"
+        }
+      ]
+    }
+  ]
+}

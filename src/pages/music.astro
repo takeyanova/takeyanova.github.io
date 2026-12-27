@@ -1,0 +1,364 @@
+---
+import { Icon } from "astro-icon/components";
+import musicCache from "../data/music-cache.json";
+import musicConfig from "../data/music.json";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+
+interface Track {
+	id: string;
+	title: string;
+	artist: string;
+	album: string;
+	cover: string;
+	url: string;
+	primary: string;
+	secondary: string;
+	note?: string;
+}
+
+const tracks: Track[] = musicCache.tracks || [];
+const formatIdx = (i: number) => String(i + 1).padStart(2, "0");
+
+// 取前 3 首有代表性的配色作为默认极光画布
+const defaultA = tracks[1]?.primary || "#8c74ef";
+const defaultB = tracks[4]?.primary || "#02a5e9";
+const defaultC = tracks[2]?.primary || "#558b91";
+---
+
+<MainGridLayout
+	title={musicConfig.title}
+	description={musicConfig.subtitle}
+>
+	<!-- 全屏流光渐隐渐变氛围画布（随悬停封面平滑变色） -->
+	<div
+		id="music-aura-stage"
+		aria-hidden="true"
+		class="music-aura-stage pointer-events-none fixed inset-0 z-0 overflow-hidden"
+		style={`--aura-a: ${defaultA}; --aura-b: ${defaultB}; --aura-c: ${defaultC};`}
+	>
+		<div class="aura-blob aura-blob-1"></div>
+		<div class="aura-blob aura-blob-2"></div>
+		<div class="aura-blob aura-blob-3"></div>
+		<div class="aura-fade-mask"></div>
+	</div>
+
+	<div class="relative z-10 pt-6 pb-16">
+		<!-- 简洁克制的画廊页头 -->
+		<header class="mx-auto mb-8 max-w-[680px] text-center px-2">
+			<div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--g-surface)] shadow-[var(--g-shadow-1)] text-[var(--g-ink)]">
+				<Icon name="fa6-solid:music" class="text-[18px]" />
+			</div>
+			<h1 class="text-[30px] sm:text-[34px] leading-[40px] font-[320] text-[var(--g-ink)]">
+				{musicConfig.title}
+			</h1>
+			<p class="mt-2.5 text-[15px] sm:text-[16px] leading-[24px] text-[var(--g-ink-muted)]">
+				{musicConfig.subtitle}
+			</p>
+
+			<!-- 实时聚焦状态胶囊（悬停封面时同步切换） -->
+			<div
+				id="music-focus-bar"
+				class="mt-5 inline-flex max-w-full items-center gap-2.5 rounded-full bg-[var(--g-surface)]/80 backdrop-blur-md px-4 py-2 shadow-[var(--g-shadow-1)] text-[13px] transition-all duration-300"
+			>
+				<span
+					id="music-focus-dot"
+					class="h-2.5 w-2.5 shrink-0 rounded-full transition-colors duration-500"
+					style={`background-color: ${defaultA}; box-shadow: 0 0 12px ${defaultA};`}
+				></span>
+				<span id="music-focus-text" class="truncate text-[var(--g-ink-muted)]">
+					共收录 {tracks.length} 首 · 悬停封面感受光影，点击直达网易云
+				</span>
+			</div>
+		</header>
+
+		<!-- 无分区纯净封面照片墙（聚光灯 + 3D 倾角 + 高光扫光） -->
+		<div
+			id="music-gallery"
+			class="music-gallery grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"
+		>
+			{tracks.map((track, idx) => (
+				<a
+					href={track.url}
+					target="_blank"
+					rel="noopener noreferrer nofollow"
+					class="album-card group block outline-none"
+					data-primary={track.primary}
+					data-secondary={track.secondary}
+					data-title={track.title}
+					data-artist={track.artist}
+					data-album={track.album}
+					data-index={formatIdx(idx)}
+					style={`--card-accent: ${track.primary}; --card-accent-2: ${track.secondary};`}
+				>
+					<div class="album-tilt-wrap relative aspect-square w-full overflow-hidden rounded-[26px] bg-[var(--g-chip)]">
+						<!-- 封面背后隐约的主色光晕 -->
+						<img
+							src={`${track.cover}?param=500y500`}
+							alt={`${track.title} - ${track.artist}`}
+							loading={idx < 8 ? "eager" : "lazy"}
+							decoding="async"
+							class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+						/>
+
+						<!-- 跟随光标的柔和玻璃反光层 -->
+						<div class="album-sheen pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+						<!-- 底部暗角渐隐，悬停浮现序号与直达胶囊 -->
+						<div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/65 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
+
+						<div class="pointer-events-none absolute left-3.5 top-3.5 rounded-full bg-black/35 backdrop-blur-md px-2.5 py-0.5 font-mono text-[11px] font-medium text-white/90 opacity-0 transition-all duration-300 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0">
+							{formatIdx(idx)}
+						</div>
+
+						<div class="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-[11px] font-medium text-black shadow-sm opacity-0 transition-all duration-300 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0">
+							<span>去听</span>
+							<Icon name="material-symbols:arrow-outward-rounded" class="text-[13px]" />
+						</div>
+					</div>
+
+					<!-- 简洁克制的曲目署名 -->
+					<div class="mt-3 px-1">
+						<h2 class="truncate text-[14px] leading-[20px] font-[540] text-[var(--g-ink)] transition-colors duration-200 group-hover:text-[var(--g-link)]">
+							{track.title}
+						</h2>
+						<p class="mt-0.5 truncate text-[12px] leading-[17px] text-[var(--g-ink-quiet)]">
+							{track.artist}
+						</p>
+						{track.note && (
+							<p class="mt-1 line-clamp-2 text-[12px] leading-[17px] text-[var(--g-ink-muted)] opacity-85">
+								{track.note}
+							</p>
+						)}
+					</div>
+				</a>
+			))}
+		</div>
+	</div>
+</MainGridLayout>
+
+<style is:global>
+	/* ===== 极光渐隐渐变背景舞台 ===== */
+	.music-aura-stage {
+		background: transparent;
+	}
+
+	.aura-blob {
+		position: absolute;
+		border-radius: 9999px;
+		filter: blur(95px);
+		opacity: 0.34;
+		transition:
+			background-color 900ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 600ms ease,
+			transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: background-color, transform;
+	}
+
+	:root.dark .aura-blob {
+		opacity: 0.3;
+		filter: blur(110px);
+	}
+
+	.aura-blob-1 {
+		width: 58vw;
+		height: 58vw;
+		max-width: 780px;
+		max-height: 780px;
+		top: -12%;
+		left: 18%;
+		background-color: var(--aura-a);
+	}
+
+	.aura-blob-2 {
+		width: 48vw;
+		height: 48vw;
+		max-width: 660px;
+		max-height: 660px;
+		top: 16%;
+		right: -6%;
+		background-color: var(--aura-b);
+	}
+
+	.aura-blob-3 {
+		width: 44vw;
+		height: 44vw;
+		max-width: 600px;
+		max-height: 600px;
+		bottom: -14%;
+		left: 28%;
+		background-color: var(--aura-c);
+	}
+
+	/* 让极光柔和渐隐进主画布，保持阅读清晰与高级留白 */
+	.aura-fade-mask {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgba(250, 249, 249, 0.18) 0%,
+			rgba(250, 249, 249, 0.58) 58%,
+			var(--g-canvas) 100%
+		);
+	}
+
+	:root.dark .aura-fade-mask {
+		background: linear-gradient(
+			180deg,
+			rgba(19, 19, 20, 0.28) 0%,
+			rgba(19, 19, 20, 0.65) 62%,
+			var(--g-canvas) 100%
+		);
+	}
+
+	.music-aura-stage.is-focusing .aura-blob {
+		opacity: 0.46;
+	}
+
+	.music-aura-stage.is-focusing .aura-blob-1 {
+		transform: translate3d(2%, 3%, 0) scale(1.06);
+	}
+
+	.music-aura-stage.is-focusing .aura-blob-2 {
+		transform: translate3d(-3%, -2%, 0) scale(1.08);
+	}
+
+	/* ===== 聚光灯交互：聚焦当前杰作，周围封面轻轻退后 ===== */
+	.music-gallery .album-card {
+		transition:
+			opacity 320ms ease,
+			transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+			filter 320ms ease;
+	}
+
+	.music-gallery:has(.album-card:hover) .album-card:not(:hover),
+	.music-gallery:has(.album-card:focus-visible) .album-card:not(:focus-visible) {
+		opacity: 0.52;
+		filter: saturate(0.75);
+		transform: scale(0.975);
+	}
+
+	.album-tilt-wrap {
+		transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--lift, 1));
+		box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.14);
+		transition:
+			transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform, box-shadow;
+	}
+
+	.album-card:hover .album-tilt-wrap,
+	.album-card:focus-visible .album-tilt-wrap {
+		--lift: 1.045;
+		box-shadow:
+			0 26px 52px -16px color-mix(in srgb, var(--card-accent) 45%, rgba(0, 0, 0, 0.25)),
+			0 12px 24px -10px rgba(0, 0, 0, 0.2);
+	}
+
+	/* 柔和玻璃高光 sweep */
+	.album-sheen {
+		background: radial-gradient(
+			circle 220px at var(--mx, 50%) var(--my, 35%),
+			rgba(255, 255, 255, 0.34),
+			rgba(255, 255, 255, 0.08) 42%,
+			transparent 70%
+		);
+		mix-blend-mode: overlay;
+	}
+
+	/* 避免与侧边栏纯白实底产生违和，侧栏保持 Gemini 干净实底 */
+	@media (prefers-reduced-motion: reduce) {
+		.aura-blob,
+		.album-tilt-wrap,
+		.music-gallery .album-card {
+			transition: none !important;
+			transform: none !important;
+		}
+	}
+</style>
+
+<script is:inline>
+	function initMusicGallery() {
+		const stage = document.getElementById("music-aura-stage");
+		const gallery = document.getElementById("music-gallery");
+		const focusDot = document.getElementById("music-focus-dot");
+		const focusText = document.getElementById("music-focus-text");
+		if (!stage || !gallery) return;
+
+		const defaultText = focusText ? focusText.textContent : "";
+		const defaultA = stage.style.getPropertyValue("--aura-a");
+		const defaultB = stage.style.getPropertyValue("--aura-b");
+		const defaultC = stage.style.getPropertyValue("--aura-c");
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		const cards = gallery.querySelectorAll(".album-card");
+		cards.forEach((card) => {
+			const wrap = card.querySelector(".album-tilt-wrap");
+
+			const activate = () => {
+				const primary = card.getAttribute("data-primary") || defaultA;
+				const secondary = card.getAttribute("data-secondary") || defaultB;
+				const title = card.getAttribute("data-title") || "";
+				const artist = card.getAttribute("data-artist") || "";
+				const idx = card.getAttribute("data-index") || "";
+
+				stage.style.setProperty("--aura-a", primary);
+				stage.style.setProperty("--aura-b", secondary);
+				stage.style.setProperty("--aura-c", primary);
+				stage.classList.add("is-focusing");
+
+				if (focusDot) {
+					focusDot.style.backgroundColor = primary;
+					focusDot.style.boxShadow = `0 0 14px ${primary}`;
+				}
+				if (focusText) {
+					focusText.textContent = `${idx}  ·  ${title} — ${artist}`;
+				}
+			};
+
+			const reset = () => {
+				if (wrap) {
+					wrap.style.setProperty("--rx", "0deg");
+					wrap.style.setProperty("--ry", "0deg");
+				}
+			};
+
+			card.addEventListener("mouseenter", activate);
+			card.addEventListener("focus", activate);
+			card.addEventListener("mouseleave", reset);
+			card.addEventListener("blur", reset);
+
+			if (!reduceMotion && wrap) {
+				card.addEventListener("mousemove", (e) => {
+					const rect = wrap.getBoundingClientRect();
+					const px = (e.clientX - rect.left) / rect.width;
+					const py = (e.clientY - rect.top) / rect.height;
+					const rx = (0.5 - py) * 10;
+					const ry = (px - 0.5) * 12;
+					wrap.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+					wrap.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+					wrap.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+					wrap.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+				});
+			}
+		});
+
+		gallery.addEventListener("mouseleave", () => {
+			stage.style.setProperty("--aura-a", defaultA);
+			stage.style.setProperty("--aura-b", defaultB);
+			stage.style.setProperty("--aura-c", defaultC);
+			stage.classList.remove("is-focusing");
+			if (focusDot) {
+				focusDot.style.backgroundColor = defaultA;
+				focusDot.style.boxShadow = `0 0 12px ${defaultA}`;
+			}
+			if (focusText) {
+				focusText.textContent = defaultText;
+			}
+		});
+	}
+
+	initMusicGallery();
+	const attach = () => window.swup?.hooks?.on("page:view", initMusicGallery);
+	if (window.swup) attach();
+	else document.addEventListener("swup:enable", attach);
+</script>

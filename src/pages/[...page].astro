@@ -105,7 +105,7 @@ const isFirstPage = page.currentPage === 1;
 				</a>
 
 				<a
-					href={url("/profile/#music")}
+					href={url("/music/")}
 					class="gemini-surface-card group flex flex-col justify-between p-6 hover:shadow-[var(--g-shadow-2)]"
 				>
 					<div>
@@ -113,35 +113,35 @@ const isFirstPage = page.currentPage === 1;
 							<Icon name="fa6-solid:music" class="text-[16px]" />
 						</span>
 						<h2 class="mt-4 text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
-							音乐角落
+							声音收藏
 						</h2>
 						<p class="mt-1.5 text-[13px] leading-[19px] text-[var(--g-ink-quiet)]">
-							本命初星学园，日系电音、虚拟歌手与乐队整理
+							流光渐隐渐变专辑封面墙，悬停赏析、点击直达网易云
 						</p>
 					</div>
 					<span class="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--g-link)]">
-						<span>查看歌单</span>
+						<span>进入封面墙</span>
 						<Icon name="material-symbols:arrow-forward-rounded" class="text-[15px]" />
 					</span>
 				</a>
 
 				<a
-					href={url("/archive/")}
+					href={url("/links/")}
 					class="gemini-surface-card group flex flex-col justify-between p-6 hover:shadow-[var(--g-shadow-2)]"
 				>
 					<div>
 						<span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--g-primary)] text-[var(--g-on-primary)]">
-							<Icon name="material-symbols:inventory-2-outline-rounded" class="text-[20px]" />
+							<Icon name="material-symbols:explore-outline-rounded" class="text-[20px]" />
 						</span>
 						<h2 class="mt-4 text-[15px] leading-[20px] font-[540] text-[var(--g-ink)] group-hover:text-[var(--g-link)] transition-colors">
-							文章归档
+							常用导航
 						</h2>
 						<p class="mt-1.5 text-[13px] leading-[19px] text-[var(--g-ink-quiet)]">
-							按时间轴浏览全部 {allPosts.length} 篇文字与随笔记录
+							精选 30 个 AI 资讯、深度阅读、Web3 与效率工具入口
 						</p>
 					</div>
 					<span class="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--g-link)]">
-						<span>查看全部</span>
+						<span>打开工作台</span>
 						<Icon name="material-symbols:arrow-forward-rounded" class="text-[15px]" />
 					</span>
 				</a>

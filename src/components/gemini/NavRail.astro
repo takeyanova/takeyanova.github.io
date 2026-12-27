@@ -19,6 +19,20 @@ const navItems = [
 			new RegExp(`^${homeHref.replace(/\/$/, "")}/\\d+/?$`).test(p),
 	},
 	{
+		name: "声音收藏",
+		href: url("/music/"),
+		isHome: false,
+		icon: "material-symbols:music-note-rounded",
+		match: (p: string) => p.startsWith(url("/music").replace(/\/$/, "")),
+	},
+	{
+		name: "常用导航",
+		href: url("/links/"),
+		isHome: false,
+		icon: "material-symbols:explore-outline-rounded",
+		match: (p: string) => p.startsWith(url("/links").replace(/\/$/, "")),
+	},
+	{
 		name: "个人档案",
 		href: url("/profile/"),
 		isHome: false,

@@ -44,10 +44,10 @@ export const profileDetails = profileJson as ProfileDetails;
 
 export const musicSlotConfig = {
 	enable: true,
-	title: "音乐角落",
-	statusText: "播放器接口已预留",
-	trackName: "本命：初星学园（学マス）",
-	artist: "日系电音 · 乐队 · 偶像企划",
-	note: "默认零第三方音频脚本，保证首屏速度与安全性。",
-	link: "/profile/#music",
+	title: "声音收藏",
+	statusText: "19 首封面流光墙",
+	trackName: "声音收藏",
+	artist: "点击封面直达网易云",
+	note: "构建期自动提取每张专辑封面主色调。",
+	link: "/music/",
 };

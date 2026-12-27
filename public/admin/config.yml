@@ -182,6 +182,40 @@ collections:
                 required: false
               - { label: 短评, name: comment, widget: text, required: false }
 
+      - name: music
+        label: 声音收藏（网易云单曲 / 歌单链接）
+        file: src/data/music.json
+        fields:
+          - { label: 页面标题, name: title, widget: string }
+          - { label: 页面副标题, name: subtitle, widget: text }
+          - label: 链接列表（直接粘贴网易云单曲或歌单分享链接即可自动抓封面）
+            name: items
+            widget: list
+            fields:
+              - { label: 网易云链接, name: url, widget: string }
+              - { label: 可选短评（仅单曲有效）, name: note, widget: string, required: false }
+
+      - name: links
+        label: 常用导航（工作台站点）
+        file: src/data/links.json
+        fields:
+          - { label: 页面标题, name: title, widget: string }
+          - { label: 页面副标题, name: subtitle, widget: text }
+          - label: 分类列表
+            name: categories
+            widget: list
+            fields:
+              - { label: 分类名称, name: name, widget: string }
+              - { label: 分类说明, name: description, widget: string, required: false }
+              - label: 站点
+                name: items
+                widget: list
+                fields:
+                  - { label: 名称, name: name, widget: string }
+                  - { label: 网址, name: url, widget: string }
+                  - { label: 简介, name: desc, widget: string, required: false }
+                  - { label: 标签, name: tag, widget: string, required: false }
+
       - name: about
         label: 关于本站
         file: src/content/spec/about.md
